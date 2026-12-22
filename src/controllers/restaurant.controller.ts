@@ -2,7 +2,7 @@ import Restaurant from "@/models/Restaurant";
 import { NextResponse } from "next/server";
 
 export class RestaurantController {
-  // ─── CREATE ───
+  // CREATE
   static async create(req: Request) {
     try {
       const body = await req.json();
@@ -30,7 +30,7 @@ export class RestaurantController {
     }
   }
 
-  // ─── GET ALL ───
+  // GET ALL
   static async getAll(req: Request) {
     try {
       const { searchParams } = new URL(req.url);
@@ -61,7 +61,7 @@ export class RestaurantController {
     }
   }
 
-  // ─── GET BY ID ───
+  // GET BY ID
   static async getById(id: string) {
     try {
       const restaurant = await Restaurant.findById(id);
@@ -84,7 +84,7 @@ export class RestaurantController {
     }
   }
 
-  // ─── UPDATE ───
+  // UPDATE
   static async update(id: string, body: Record<string, unknown>) {
     try {
       const restaurant = await Restaurant.findByIdAndUpdate(id, body, {
@@ -110,7 +110,7 @@ export class RestaurantController {
     }
   }
 
-  // ─── DELETE ───
+  // DELETE
   static async delete(id: string) {
     try {
       const restaurant = await Restaurant.findByIdAndDelete(id);
@@ -133,7 +133,7 @@ export class RestaurantController {
     }
   }
 
-  // ─── SEARCH MENU ITEMS (within a specific restaurant) ───
+  // SEARCH MENU ITEMS (within a specific restaurant)
   static async searchMenu(id: string, query: string) {
     try {
       const restaurant = await Restaurant.findById(id);

@@ -1,6 +1,7 @@
 import { createEpointPayment } from "@/lib/epoint";
 import Booking from "@/models/Booking";
 import Room from "@/models/Room";
+import Settings from "@/models/Settings";
 import ExchangeRate from "@/models/ExchangeRate";
 import { NextResponse } from "next/server";
 import { generateSignature } from "@/lib/signature";
@@ -11,6 +12,27 @@ export class PaymentController {
   static async create(req: Request) {
     const body = await req.json();
     const { room, guestName, email, phone, checkIn, checkOut, notes, currency = "AZN", language = "az" } = body;
+
+    // esli bron zakrita v adminke ne dayem sozdat oplatu
+    const siteSettings = await Settings.findOne().lean() as any;
+    if (siteSettings && siteSettings.bookingEnabled === false) {
+      const lang = (language as "az" | "en" | "ru") || "az";
+      const customMsg = siteSettings.bookingClosedMessage?.[lang]?.trim();
+      const defaultMsg =
+        lang === "ru"
+          ? "Онлайн-бронирование номеров временно закрыто."
+          : lang === "en"
+          ? "Online room booking is temporarily closed."
+          : "Otaqların onlayn rezervasiyası müvəqqəti olaraq dayandırılıb.";
+      return NextResponse.json(
+        {
+          success: false,
+          message: customMsg || defaultMsg,
+        },
+        { status: 403 },
+      );
+    }
+
     const existingRoom = await Room.findById(room);
     const conflictBooking = await Booking.findOne({
       room,

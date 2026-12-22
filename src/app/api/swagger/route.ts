@@ -259,7 +259,7 @@ export async function GET() {
       },
     },
     paths: {
-      // ─── Authentication ───────────────────────────────────────────────
+      // Authentication
       "/auth/register": {
         post: {
           tags: ["Authentication"],
@@ -464,7 +464,7 @@ export async function GET() {
         }
       },
 
-      // ─── User Profile ─────────────────────────────────────────────────
+      // User Profile
       "/profile": {
         get: {
           tags: ["User Profile"],
@@ -514,7 +514,7 @@ export async function GET() {
         },
       },
 
-      // ─── Rooms ────────────────────────────────────────────────────────
+      // Rooms
       "/rooms": {
         get: {
           tags: ["Rooms"],
@@ -879,7 +879,7 @@ export async function GET() {
         },
       },
 
-      // ─── Bookings ─────────────────────────────────────────────────────
+      // Bookings
       "/bookings": {
         post: {
           tags: ["Bookings"],
@@ -1153,7 +1153,7 @@ export async function GET() {
         },
       },
 
-      // ─── Activities ───────────────────────────────────────────────────
+      // Activities
       "/activities": {
         get: {
           tags: ["Activities"],
@@ -1238,7 +1238,7 @@ export async function GET() {
           responses: { "200": { description: "Silindi" } }
         }
       },
-      // ─── FAQs ─────────────────────────────────────────────────────────
+      // FAQs
       "/faqs": {
         get: {
           tags: ["FAQs"],
@@ -1276,7 +1276,7 @@ export async function GET() {
           responses: { "200": { description: "Silindi" } }
         }
       },
-      // ─── About ────────────────────────────────────────────────────────
+      // About
       "/about": {
         get: {
           tags: ["About"],
@@ -1291,7 +1291,7 @@ export async function GET() {
           responses: { "200": { description: "Yeniləndi" } }
         }
       },
-      // ─── Reviews ──────────────────────────────────────────────────────
+      // Reviews
       "/reviews": {
         get: {
           tags: ["Reviews"],
@@ -1328,7 +1328,7 @@ export async function GET() {
           responses: { "200": { description: "Silindi" } }
         }
       },
-      // ─── Tickets ──────────────────────────────────────────────────────
+      // Tickets
       "/tickets": {
         get: {
           tags: ["Tickets"],
@@ -1366,7 +1366,7 @@ export async function GET() {
           responses: { "200": { description: "Silindi" } }
         }
       },
-      // ─── Dashboard ────────────────────────────────────────────────────
+      // Dashboard
       "/dashboard": {
         get: {
           tags: ["Dashboard"],
@@ -1388,7 +1388,7 @@ export async function GET() {
         }
       },
 
-      // ─── Activity Categories ───────────────────────────────────────────
+      // Activity Categories
       "/activity-categories": {
         get: {
           tags: ["Activity Categories"],
@@ -1444,7 +1444,7 @@ export async function GET() {
         }
       },
 
-      // ─── Room Types ───────────────────────────────────────────────────
+      // Room Types
       "/room-types": {
         get: {
           tags: ["Room Types"],
@@ -1500,7 +1500,7 @@ export async function GET() {
         }
       },
 
-      // ─── Settings ─────────────────────────────────────────────────────
+      // Settings
       "/settings": {
         get: {
           tags: ["Settings"],
@@ -1546,7 +1546,7 @@ export async function GET() {
         }
       },
 
-      // ─── Upload ───────────────────────────────────────────────────────
+      // Upload
       "/upload": {
         post: {
           tags: ["Upload"],

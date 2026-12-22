@@ -12,7 +12,7 @@ const localizedStringOptional = {
   ru: { type: String, default: "" },
 };
 
-// ─── Menu Item (each dish/product) ───
+// Menu Item (each dish/product)
 const menuItemSchema = new mongoose.Schema({
   name: localizedString,
   description: localizedStringOptional,
@@ -26,13 +26,13 @@ const menuItemSchema = new mongoose.Schema({
   },
 });
 
-// ─── Menu Category (groups menu items) ───
+// Menu Category (groups menu items)
 const menuCategorySchema = new mongoose.Schema({
   name: localizedString,
   items: [menuItemSchema],
 });
 
-// ─── Working Hours (breakfast, lunch, dinner) ───
+// Working Hours (breakfast, lunch, dinner)
 const workingHoursSchema = new mongoose.Schema(
   {
     breakfast: {
@@ -51,7 +51,7 @@ const workingHoursSchema = new mongoose.Schema(
   { _id: false },
 );
 
-// ─── Restaurant ───
+// Restaurant
 const restaurantSchema = new mongoose.Schema(
   {
     name: localizedString,

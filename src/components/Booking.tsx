@@ -4,6 +4,8 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useCurrency } from "@/contexts/CurrencyContext";
+import { useSettings } from "@/contexts/SettingsContext";
+import Link from "next/link";
 import {
   Loader2,
   CheckCircle,
@@ -11,6 +13,9 @@ import {
   ShieldCheck,
   AlertCircle,
   Calendar,
+  CalendarOff,
+  Phone,
+  ArrowLeft,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { getPublicRooms, createPayment, getBookedDates } from "@/services/api";
@@ -101,7 +106,7 @@ function CustomDatePicker({
         <Calendar className="w-5 h-5 text-stone-400 group-hover:text-[#00b5d5] transition-colors duration-300" />
       </div>
       {open && (
-        <div className="absolute top-[calc(100%+0.5rem)] left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-0 bg-white/95 backdrop-blur-xl border border-stone-200/60 rounded-3xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] p-5 z-50 w-[calc(100vw-4rem)] sm:w-85 max-w-85 animate-in zoom-in-95 duration-200">
+        <div className="absolute top-[calc(100%+0.5rem)] left-1/2 -translate-x-1/2 sm:translate-x-0 sm:left-0 bg-white/95 backdrop-blur-xl border border-stone-200/60 rounded-3xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] p-4 sm:p-5 z-50 w-[min(calc(100vw-2.5rem),340px)] sm:w-85 max-w-85 animate-in zoom-in-95 duration-200">
           <div className="flex justify-between items-center mb-5 px-1">
             <button onClick={handlePrev} className="w-8 h-8 flex items-center justify-center bg-stone-100/50 hover:bg-[#00b5d5]/10 hover:text-[#00b5d5] rounded-full text-stone-600 font-bold transition-colors">&lt;</button>
             <span className="font-bold text-[15px] text-[#1e325c] tracking-tight capitalize">
@@ -156,6 +161,8 @@ function BookingContent() {
   const router = useRouter();
   const { language } = useLanguage();
   const { currency } = useCurrency();
+  const { settings, loading: settingsLoading } = useSettings();
+  const bookingClosed = !settingsLoading && settings?.bookingEnabled === false;
   const currentLang = (language as "az" | "en" | "ru") || "az";
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -205,7 +212,7 @@ function BookingContent() {
   }, []);
 
   useEffect(() => {
-    // 1. Try loading from localStorage first
+    // snachala probuem vzyat iz localStorage
     let hasDraft = false;
     const saved = localStorage.getItem("af_booking_draft");
     if (saved) {
@@ -224,7 +231,7 @@ function BookingContent() {
       } catch (e) {}
     }
 
-    // 2. Override with searchParams if any
+    // esli est parametri v ssilke berem ix
     if (searchParams && searchParams.toString() !== "") {
       const ci = searchParams.get("checkIn");
       const co = searchParams.get("checkOut");
@@ -249,7 +256,7 @@ function BookingContent() {
     }
   }, [searchParams, rooms, currentLang]);
 
-  // Save to localStorage whenever form data changes
+  // soxranyaem chernovik v localStorage
   useEffect(() => {
     if (checkIn || checkOut || selectedRoomId) {
       const draft = { checkIn, checkOut, adults, kids, selectedRoomId, phone, email };
@@ -437,6 +444,67 @@ function BookingContent() {
       setLoading(false);
     }
   };
+
+  if (bookingClosed) {
+    const customClosedMsg = settings?.bookingClosedMessage?.[currentLang]?.trim();
+    const closedTitle =
+      currentLang === "ru"
+        ? "Онлайн-бронирование временно закрыто"
+        : currentLang === "en"
+        ? "Online Booking Temporarily Closed"
+        : "Onlayn Rezervasiya Müvəqqəti Bağlıdır";
+    const closedDesc =
+      customClosedMsg ||
+      (currentLang === "ru"
+        ? "В данный момент приём бронирований на сайте приостановлен. Для уточнения свободных номеров и дат свяжитесь с нашей стойкой регистрации."
+        : currentLang === "en"
+        ? "Online room reservations are currently paused. Please contact our reception team directly for availability and dates."
+        : "Hazırda sayt üzərindən otaq bronu müvəqqəti olaraq dayandırılıb. Boş otaqlar və tarixlər barədə məlumat üçün qəbul şöbəmizlə əlaqə saxlayın.");
+    const callLabel =
+      currentLang === "ru"
+        ? "Позвонить на ресепшн"
+        : currentLang === "en"
+        ? "Call Reception"
+        : "Qəbul şöbəsinə zəng et";
+    const backRoomsLabel =
+      currentLang === "ru"
+        ? "Вернуться к номерам"
+        : currentLang === "en"
+        ? "Back to Rooms"
+        : "Otaqlara qayıt";
+    const phoneText = settings?.phone || "(+994) 50 223 32 85";
+    const phoneHref = `tel:${phoneText.replace(/[^+\d]/g, "") || "+994502233285"}`;
+
+    return (
+      <div className="py-12 sm:py-16 bg-white/95 backdrop-blur-2xl rounded-3xl sm:rounded-[2.5rem] shadow-[0_30px_70px_-20px_rgba(30,50,92,0.12)] border border-stone-200/70 text-center flex flex-col items-center justify-center px-6 sm:px-10 max-w-2xl mx-auto">
+        <div className="w-20 h-20 bg-rose-50 border border-rose-100 rounded-full flex items-center justify-center mb-6">
+          <CalendarOff className="w-9 h-9 text-rose-500" />
+        </div>
+        <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#1e325c] mb-3">
+          {closedTitle}
+        </h2>
+        <p className="text-sm sm:text-base text-stone-500 max-w-lg leading-relaxed mb-8">
+          {closedDesc}
+        </p>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
+          <a
+            href={phoneHref}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#ff6c02] hover:bg-[#e55f00] text-white text-xs sm:text-sm font-bold uppercase tracking-wider shadow-md transition-colors"
+          >
+            <Phone className="w-4 h-4" />
+            <span>{callLabel}</span>
+          </a>
+          <Link
+            href="/rooms"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-[#1e325c] text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>{backRoomsLabel}</span>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   if (success) {
     return (

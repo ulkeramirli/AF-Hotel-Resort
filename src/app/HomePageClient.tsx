@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
 import MobileOverview from "@/components/MobileOverview";
+import ScrollSection from "@/components/ScrollSection";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const About = dynamic(() => import("@/components/About"), { ssr: true });
@@ -20,7 +21,6 @@ export default function Home() {
   useEffect(() => {
     if (isDesktop && window.location.hash) {
       const id = window.location.hash.substring(1);
-      // Give dynamic components a moment to mount
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el) {
@@ -34,48 +34,39 @@ export default function Home() {
     <main className="w-full relative bg-stone-50">
       <Hero />
 
-      {/* Mobile-only: beautiful overview of all hotel sections */}
+      {/* mobilnaya versiya */}
       <MobileOverview />
 
-      {/* 
-        Hybrid Architecture: 
-        These sections are hidden on mobile devices (where they have their own pages).
-        They are only rendered on desktop.
-      */}
+      {/* osnovniye sekcii na pk */}
       {isDesktop && (
-        <div>
-          <div className="relative bg-cover bg-center bg-fixed" style={{ backgroundImage: "url('/AF-hero.jpg')" }}>
-            <div className="bg-white">
-              <About />
-            </div>
-          </div>
-          
-          <div className="relative bg-cover bg-center bg-fixed" style={{ backgroundImage: "url('/AF-hotel.jpg')" }}>
-            <div className="bg-stone-50">
-              <Rooms />
-            </div>
-          </div>
+        <div className="relative z-10">
+          <ScrollSection variant="elevate" offsetY={48} className="relative bg-white shadow-[0_-20px_60px_rgba(30,50,92,0.06)]">
+            <About />
+          </ScrollSection>
 
-          <div className="relative bg-cover bg-center bg-fixed" style={{ backgroundImage: "url('/AF-aqua.jpg')" }}>
-            <div className="bg-white">
-              <Aquapark />
-            </div>
-          </div>
+          <ScrollSection variant="glide" offsetY={46} className="relative bg-stone-50">
+            <Rooms />
+          </ScrollSection>
 
-          <div className="relative bg-cover bg-center bg-fixed" style={{ backgroundImage: "url('/AF-aqua2.jpg')" }}>
-            <div className="bg-stone-900">
-              <Wonderland />
-            </div>
-          </div>
+          <ScrollSection variant="elevate" offsetY={50} className="relative bg-white shadow-[0_-18px_50px_rgba(0,181,213,0.05)]">
+            <Aquapark />
+          </ScrollSection>
 
-          <div className="relative bg-cover bg-center bg-fixed" style={{ backgroundImage: "url('/AF-hotel.jpg')" }}>
-            <div className="bg-white">
-              <Restoran />
-            </div>
-          </div>
-          
-          <Reviews />
-          <Contacts />
+          <ScrollSection variant="elevate" offsetY={50} className="relative bg-[#f8fafc] shadow-[0_-18px_50px_rgba(30,50,92,0.05)]">
+            <Wonderland />
+          </ScrollSection>
+
+          <ScrollSection variant="glide" offsetY={46} className="relative bg-white">
+            <Restoran />
+          </ScrollSection>
+
+          <ScrollSection variant="elevate" offsetY={44} className="relative bg-[#f8f7f4]">
+            <Reviews />
+          </ScrollSection>
+
+          <ScrollSection preserveSticky className="relative">
+            <Contacts />
+          </ScrollSection>
         </div>
       )}
     </main>

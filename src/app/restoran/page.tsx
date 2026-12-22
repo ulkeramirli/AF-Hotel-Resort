@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     url: 'https://afhotel.az/restoran',
     images: [
       {
-        url: '/spoon.png',
+        url: '/restoran1.jpg',
         width: 1200,
         height: 630,
         alt: 'Restoranlar və Barlar - AF Hotel Novxani',
@@ -20,8 +20,20 @@ export const metadata: Metadata = {
     locale: 'az_AZ',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Restoranlar və Barlar | AF Hotel & Aqua Park',
+    description: 'AF Hotel-in dəniz mənzərəli restoranlarında Azərbaycan, Avropa və Gürcü mətbəxinin ən dadlı təamları.',
+    images: ['/restoran1.jpg'],
+  },
   alternates: {
     canonical: 'https://afhotel.az/restoran',
+    languages: {
+      'az-AZ': 'https://afhotel.az/restoran',
+      'en-US': 'https://afhotel.az/restoran?lang=en',
+      'ru-RU': 'https://afhotel.az/restoran?lang=ru',
+      'x-default': 'https://afhotel.az/restoran',
+    },
   }
 };
 

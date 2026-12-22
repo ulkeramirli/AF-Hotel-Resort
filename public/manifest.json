@@ -1,0 +1,28 @@
+{
+  "name": "AF Hotel, Aqua Park & AF Park",
+  "short_name": "AF Hotel",
+  "description": "Novxanı, Bakıda Xəzər sahilində ən böyük ailəvi istirahət mərkəzi: AF Hotel, Aqua Park, AF Park və restoranlar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcfbf7",
+  "theme_color": "#1e325c",
+  "lang": "az",
+  "icons": [
+    {
+      "src": "/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-round.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

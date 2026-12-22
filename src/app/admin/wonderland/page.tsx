@@ -133,7 +133,7 @@ export default function AdminWonderlandPage() {
     }
   };
 
-  // ─── TICKET HELPERS ───
+  // TICKET HELPERS
   const addOrUpdateTicket = async () => {
     if (!ticketForm.name.az || !ticketForm.price) {
       alert("Biletin adı AZ dilində və qiyməti daxil edilməlidir!");
@@ -187,7 +187,7 @@ export default function AdminWonderlandPage() {
     try { await updateWonderland(newForm); } catch (e) { console.error(e); }
   };
 
-  // ─── SMALL ATTRACTION HELPERS ───
+  // SMALL ATTRACTION HELPERS
   const addOrUpdateSmall = async () => {
     if (!smallForm.name.az || !smallForm.description.az) {
       alert("Ad və təsvir AZ dilində daxil edilməlidir!");
@@ -241,7 +241,7 @@ export default function AdminWonderlandPage() {
     try { await updateWonderland(newForm); } catch (e) { console.error(e); }
   };
 
-  // ─── BIG ATTRACTION HELPERS ───
+  // BIG ATTRACTION HELPERS
   const addOrUpdateBig = async () => {
     if (!bigForm.title.az) {
       alert("Attraksion başlığı AZ dilində daxil edilməlidir!");
@@ -296,7 +296,7 @@ export default function AdminWonderlandPage() {
     try { await updateWonderland(newForm); } catch (e) { console.error(e); }
   };
 
-  // ─── GAME HELPERS (within big attraction) ───
+  // GAME HELPERS (within big attraction)
   const addOrUpdateGame = async (bigIdx: number) => {
     if (!gameForm.name.az || !gameForm.description.az) {
       alert("Şəkil/Oyun adı və təsviri AZ dilində daxil edilməlidir!");
@@ -422,7 +422,7 @@ export default function AdminWonderlandPage() {
         })}
       </div>
 
-      {/* ═══════ GENERAL TAB ═══════ */}
+      {/* GENERAL TAB */}
       {activeTab === "general" && (
         <div className="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm space-y-5">
           <div className="flex justify-between items-center">
@@ -519,7 +519,7 @@ export default function AdminWonderlandPage() {
         </div>
       )}
 
-      {/* ═══════ TICKETS TAB ═══════ */}
+      {/* TICKETS TAB */}
       {activeTab === "tickets" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* FORM */}
@@ -611,7 +611,7 @@ export default function AdminWonderlandPage() {
         </div>
       )}
 
-      {/* ═══════ SMALL ATTRACTIONS TAB ═══════ */}
+      {/* SMALL ATTRACTIONS TAB */}
       {activeTab === "small" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* FORM */}
@@ -705,7 +705,7 @@ export default function AdminWonderlandPage() {
         </div>
       )}
 
-      {/* ═══════ BIG ATTRACTIONS TAB ═══════ */}
+      {/* BIG ATTRACTIONS TAB */}
       {activeTab === "big" && (
         <div className="space-y-6">
           {/* Add Big Attraction Form */}

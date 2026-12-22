@@ -19,13 +19,13 @@ export default function BookingPage() {
 
   return (
     <div className="min-h-screen bg-[#f7f5f0] relative overflow-hidden">
-      {/* Decorative Background */}
+      {/* fon */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <div className="absolute top-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-[#00b5d5]/5 blur-[150px]" />
         <div className="absolute top-[50%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#c5a880]/5 blur-[150px]" />
       </div>
 
-      {/* Hero Banner */}
+      {/* banner sverxu */}
       <div className="relative h-100 md:h-120 w-full overflow-hidden">
         <motion.div 
           initial={{ scale: 1.05 }}
@@ -43,12 +43,10 @@ export default function BookingPage() {
           />
         </motion.div>
         
-        {/* Subtle Gradients for Left-Aligned Text */}
         <div className="absolute inset-0 bg-linear-to-r from-[#0a0f1e]/95 via-[#0a0f1e]/60 to-transparent pointer-events-none" />
         <div className="absolute inset-0 bg-linear-to-b from-transparent via-[#0a0f1e]/10 to-[#f7f5f0] pointer-events-none" />
         
         <div className="relative z-10 w-full h-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 flex flex-col justify-end pb-24 md:pb-28 pt-32 md:pt-40">
-          {/* Minimalist Back Button */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -64,7 +62,6 @@ export default function BookingPage() {
             </button>
           </motion.div>
 
-          {/* Left-Aligned Typography Block */}
           <div className="flex flex-col items-start space-y-2 md:space-y-4">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
@@ -102,7 +99,7 @@ export default function BookingPage() {
         </div>
       </div>
 
-      {/* Booking Form */}
+      {/* forma bronirovaniya */}
       <div className="relative z-20 -mt-8">
         <Booking standalone />
       </div>

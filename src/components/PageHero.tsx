@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import TextReveal from "./TextReveal";
 
 interface PageHeroProps {
   title: string;
   subtitle?: string;
   imagePath: string;
-  /** Style variant for unique look per page */
   variant?: 'rooms' | 'aquapark' | 'wonderland' | 'restoran' | 'about' | 'contacts' | 'default';
   containImage?: boolean;
 }
@@ -94,25 +94,23 @@ export default function PageHero({ title, subtitle, imagePath, variant = 'defaul
   const grad = gradients[variant] || gradients.default;
   const accent = accentColors[variant] || accentColors.default;
   const deco = decorativeElements[variant] || null;
-
   return (
     <div className="relative w-full h-[65vh] md:h-[55vh] lg:h-[60vh] min-h-[400px] flex items-end justify-start overflow-hidden bg-stone-900">
-      {/* Background Image — Ken Burns zoom */}
       <div className="absolute inset-0 w-full h-full">
         <motion.div
-          initial={{ scale: 1.12 }}
+          initial={{ scale: 1.07 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
           className="w-full h-full relative"
         >
           {containImage ? (
             <>
-              {/* Blurred background + Light Gray Tulle */}
+              {/* razmitiy fon */}
               <div className="absolute inset-0 overflow-hidden">
                 <Image src={imagePath} alt="Background" fill priority sizes="100vw" className="object-cover blur-2xl opacity-70 scale-125" />
                 <div className="absolute inset-0 bg-stone-200/50" />
               </div>
-              {/* Foreground Image */}
+              {/* osnovnoye foto */}
               <Image src={imagePath} alt={title} fill priority sizes="100vw" className="relative z-10 object-contain object-center drop-shadow-xl" />
             </>
           ) : (
@@ -127,47 +125,39 @@ export default function PageHero({ title, subtitle, imagePath, variant = 'defaul
           )}
         </motion.div>
 
-        {/* Thin gray tulle over the whole image for readability */}
         <div className="absolute inset-0 bg-stone-900/15" />
-        {/* Left-side dark gradient for text readability */}
         <div className={`absolute inset-0 bg-linear-to-r ${grad}`} />
-        {/* Bottom dark fade (more concentrated at the bottom for text) */}
         <div className="absolute inset-0 bg-linear-to-t from-stone-900/60 via-stone-900/10 to-transparent" />
-        {/* Subtle vignette */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,transparent_60%,rgba(0,0,0,0.2)_100%)]" />
       </div>
 
-      {/* Decorative element per page */}
       {deco}
 
-      {/* Content — bottom left aligned (editorial style) */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-16 pb-10 md:pb-16 pt-24">
-        {/* Animated accent line + subtitle */}
         {subtitle && (
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" as const, delay: 0.3 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
             className={`flex items-center gap-3 mb-5`}
           >
-            <div className={`w-10 h-px border-t ${accent}`} />
+            <motion.div
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.75, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              style={{ originX: 0 }}
+              className={`w-10 h-px border-t ${accent}`}
+            />
             <span className={`text-[11px] md:text-xs font-bold uppercase tracking-[0.35em] drop-shadow-md py-1 leading-normal ${accent.split(' ')[0]}`}>
               {subtitle}
             </span>
           </motion.div>
         )}
 
-        {/* Big serif title */}
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="text-4xl md:text-6xl lg:text-7xl font-serif font-medium text-white drop-shadow-2xl tracking-tight leading-none max-w-3xl"
-        >
-          {title}
-        </motion.h1>
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-medium text-white drop-shadow-2xl tracking-tight leading-none max-w-3xl">
+          <TextReveal key={title} text={title} delay={0.1} />
+        </h1>
 
-        {/* Bottom accent bar */}
         <motion.div
           initial={{ scaleX: 0, originX: 0 }}
           animate={{ scaleX: 1 }}

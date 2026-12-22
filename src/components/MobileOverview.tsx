@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
+import TextReveal from "./TextReveal";
 import {
   BedDouble,
   Waves,
@@ -15,6 +16,8 @@ import {
   MapPin,
   Users,
 } from "lucide-react";
+
+const easeOut: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const sections = [
   {
@@ -97,7 +100,6 @@ const sections = [
     badge: { az: "Açıqdır", en: "Open", ru: "Открыто" },
     large: false,
   },
-  
 ];
 
 const stats = [
@@ -107,14 +109,6 @@ const stats = [
   { icon: Clock, value: "24/7", key: "service", label: { az: "Servis", en: "Service", ru: "Сервис" } },
   { icon: MapPin, value: "Novxanı", key: "loc", label: { az: "Ünvan", en: "Location", ru: "Адрес" } },
 ];
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
-  show: (i: number) => ({
-    opacity: 1, y: 0,
-    transition: { ease: "easeOut" as const, duration: 0.6, delay: i * 0.07 },
-  }),
-};
 
 export default function MobileOverview() {
   const { language } = useLanguage();
@@ -127,87 +121,103 @@ export default function MobileOverview() {
   }[l];
 
   return (
-    <section className="block lg:hidden relative overflow-hidden bg-[#fcfbf7] pb-16 pt-12">
-      {/* Decorative blobs */}
-      <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#00b5d5]/8 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 -left-10 w-48 h-48 rounded-full bg-[#c5a880]/8 blur-3xl pointer-events-none" />
+    <section
+      id="mobile-overview"
+      className="block lg:hidden relative overflow-hidden bg-[#fcfbf7] pb-16 pt-12"
+    >
+      {/* fonoviye kruqi */}
+      <div className="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#00b5d5]/8 blur-2xl pointer-events-none" />
+      <div className="absolute bottom-0 -left-10 w-44 h-44 rounded-full bg-[#c5a880]/8 blur-2xl pointer-events-none" />
 
       <div className="relative z-10 px-4 sm:px-6 md:px-8">
-        {/* Header */}
+        {/* zaqolovok */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.6, ease: easeOut }}
           className="mb-10 space-y-3 md:space-y-4"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-0.5 bg-[#00b5d5]" />
-            <p className="text-sm sm:text-base font-bold tracking-[0.3em] text-[#00b5d5] uppercase">{heading.tag}</p>
+            <motion.div
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: easeOut }}
+              style={{ originX: 0 }}
+              className="w-10 h-0.5 bg-[#00b5d5]"
+            />
+            <p className="text-xs sm:text-sm font-bold tracking-[0.22em] sm:tracking-[0.3em] text-[#00b5d5] uppercase">
+              {heading.tag}
+            </p>
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-[#1e325c] leading-tight tracking-tight drop-shadow-sm">{heading.title}</h2>
-          <p className="text-base sm:text-lg text-stone-500 font-medium leading-relaxed max-w-lg">{heading.sub}</p>
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-[#1e325c] leading-tight tracking-tight drop-shadow-sm">
+            <TextReveal key={heading.title} text={heading.title} delay={0.05} />
+          </h2>
+          <p className="text-base sm:text-lg text-stone-500 font-medium leading-relaxed max-w-lg">
+            {heading.sub}
+          </p>
         </motion.div>
 
-        {/* Stats row */}
-        <motion.div
-          initial={{ opacity: 0, x: -16 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="flex gap-3 overflow-x-auto no-scrollbar mb-8 pb-1"
-        >
-          {stats.map((s) => (
-            <div
+        {/* stati */}
+        <div className="flex gap-3 overflow-x-auto no-scrollbar mb-8 pb-1">
+          {stats.map((s, idx) => (
+            <motion.div
               key={s.key}
+              initial={{ opacity: 0, y: 18, scale: 0.92 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.45, delay: idx * 0.05, ease: easeOut }}
               className="flex-none flex flex-col items-center gap-1.5 bg-white border border-stone-100 shadow-[0_2px_12px_rgba(0,0,0,0.04)] rounded-[20px] px-5 py-4 min-w-21.25"
             >
               <s.icon className="w-5 h-5 text-[#00b5d5]" />
               <span className="text-base font-black text-[#1e325c]">{s.value}</span>
-              <span className="text-[10px] font-bold text-stone-400 uppercase tracking-widest text-center leading-tight">{s.label[l]}</span>
-            </div>
+              <span className="text-[10px] font-bold text-stone-400 uppercase tracking-widest text-center leading-tight">
+                {s.label[l]}
+              </span>
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Bento grid */}
+        {/* setka razdelov */}
         <div className="grid grid-cols-2 gap-3">
           {sections.map((sec, i) => {
             const Icon = sec.icon;
             const label = sec.labels[l];
             const badgeText = sec.badge[l];
+            const isLarge = sec.large;
+            const isLeftCol = i % 2 === 1;
+
             return (
               <motion.div
                 key={sec.key}
-                custom={i}
-                variants={cardVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: "-40px" }}
-                className={sec.large ? "col-span-2" : "col-span-1"}
+                initial={
+                  isLarge
+                    ? { opacity: 0, y: 22, scale: 0.96 }
+                    : { opacity: 0, x: isLeftCol ? -26 : 26, y: 14 }
+                }
+                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                whileTap={{ scale: 0.97 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.55,
+                  delay: isLarge ? 0 : ((i - 1) % 2) * 0.08,
+                  ease: easeOut,
+                }}
+                className={isLarge ? "col-span-2" : "col-span-1"}
               >
-                <Link href={sec.href} className="block group relative overflow-hidden rounded-[22px]">
-                  {/* Card background image */}
+                <Link href={sec.href} className="block group relative overflow-hidden rounded-[22px] shadow-md">
                   <Image
-                    src={(sec as any).image}
-                    alt={sec.labels[l].title}
+                    src={sec.image}
+                    alt={label.title}
                     fill
                     sizes="(max-width: 640px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  {/* Color gradient overlay */}
                   <div className={`absolute inset-0 bg-linear-to-br ${sec.gradient}`} />
-                  {/* Extra dark bottom gradient for text readability */}
                   <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
 
-                  {/* Glow */}
-                  <div
-                    className="absolute -bottom-8 -right-8 w-28 h-28 rounded-full blur-2xl opacity-50 transition-opacity duration-500 group-hover:opacity-70"
-                    style={{ backgroundColor: sec.glow }}
-                  />
-
-                  {/* Content */}
-                  <div className={`relative z-10 flex flex-col justify-between ${sec.large ? "p-6 min-h-55" : "p-5 min-h-42.5"}`}>
-                    {/* Top */}
+                  <div className={`relative z-10 flex flex-col justify-between ${isLarge ? "p-5 sm:p-6 min-h-52 sm:min-h-55" : "p-3.5 sm:p-5 min-h-40 sm:min-h-44"}`}>
                     <div className="flex items-start justify-between">
                       <div
                         className="w-10 h-10 rounded-xl flex items-center justify-center"
@@ -215,30 +225,28 @@ export default function MobileOverview() {
                       >
                         <Icon className="w-5 h-5" style={{ color: sec.accent }} />
                       </div>
-                      <div className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/25 transition-all">
-                        <ArrowUpRight className="w-3.5 h-3.5 text-white/70 group-hover:text-white transition-colors" />
+                      <div className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center group-hover:bg-white/25 transition-all">
+                        <ArrowUpRight className="w-3.5 h-3.5 text-white/80 group-hover:text-white transition-colors" />
                       </div>
                     </div>
 
-                    {/* Bottom */}
                     <div className="space-y-1.5">
                       <span
-                        className={`inline-flex items-center font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full ${sec.large ? "text-[10px]" : "text-[9px]"}`}
+                        className={`inline-flex items-center font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full ${isLarge ? "text-[10px]" : "text-[9px]"}`}
                         style={{ backgroundColor: `${sec.accent}30`, color: sec.accent }}
                       >
                         {badgeText}
                       </span>
-                      <h3 className={`font-bold text-white leading-tight [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] ${sec.large ? "text-xl sm:text-2xl" : "text-base sm:text-lg"}`}>
+                      <h3 className={`font-bold text-white leading-tight [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] ${isLarge ? "text-xl sm:text-2xl" : "text-base sm:text-lg"}`}>
                         {label.title}
                       </h3>
-                      <p className={`text-white/90 font-medium leading-snug [text-shadow:0_1px_4px_rgba(0,0,0,0.8)] ${sec.large ? "text-sm" : "text-xs"}`}>
+                      <p className={`text-white/90 font-medium leading-snug [text-shadow:0_1px_4px_rgba(0,0,0,0.8)] ${isLarge ? "text-sm" : "text-xs"}`}>
                         {label.sub}
                       </p>
                     </div>
                   </div>
 
-                  {/* Hover shimmer */}
-                  <div className="absolute inset-0 bg-white/0 group-active:bg-white/5 transition-all duration-200 rounded-[22px]" />
+                  <div className="absolute inset-0 bg-white/0 group-active:bg-white/10 transition-all duration-200 rounded-[22px]" />
                 </Link>
               </motion.div>
             );

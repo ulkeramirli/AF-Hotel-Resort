@@ -123,7 +123,7 @@ export default function AdminRoomsPage() {
       .catch((err) => console.error("Failed to load exchange rates", err));
   }, []);
 
-  // ─── ROOM ACTIONS ───
+  // ROOM ACTIONS
   const handleRoomSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!roomForm.name.az || !roomForm.description.az || !roomForm.price || !roomForm.type) {
@@ -214,7 +214,7 @@ export default function AdminRoomsPage() {
     }
   };
 
-  // ─── ROOM TYPE ACTIONS ───
+  // ROOM TYPE ACTIONS
   const handleTypeSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!typeFormName.az) return;
@@ -279,7 +279,7 @@ export default function AdminRoomsPage() {
     }
   };
 
-  // ─── SETTINGS ACTIONS ───
+  // SETTINGS ACTIONS
   const handleSettingsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {

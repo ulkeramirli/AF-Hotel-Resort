@@ -1,7 +1,7 @@
 
 "use client";
 import React, { useState, useEffect } from "react";
-import { Save, Loader2, CheckCircle2, Phone, Mail, MapPin, Link as LinkIcon, Globe } from "lucide-react";
+import { Save, Loader2, CheckCircle2, Phone, Mail, MapPin, Link as LinkIcon, Globe, Lock, Unlock } from "lucide-react";
 import { getSettings, updateSettings } from "@/services/api";
 
 const defaultSettings: any = {
@@ -15,7 +15,9 @@ const defaultSettings: any = {
   googleMapsLink: "",
   reception: "",
   aquapark: "",
-  dining: ""
+  dining: "",
+  bookingEnabled: true,
+  bookingClosedMessage: { az: "", en: "", ru: "" },
 };
 
 const LangSwitcher = ({ lang, setLang }: { lang: "az" | "en" | "ru"; setLang: (l: "az" | "en" | "ru") => void }) => (
@@ -47,13 +49,16 @@ export default function AdminSettingsPage() {
   const parseLoc = (val: any) => typeof val === 'object' && val !== null ? val : { az: val||"", en: val||"", ru: val||"" };
 
   useEffect(() => {
-    getSettings()
+    getSettings(true)
       .then(data => {
         if (data) {
           setForm({
+            ...defaultSettings,
             ...data,
             hotelName: parseLoc(data.hotelName),
             address: parseLoc(data.address),
+            bookingEnabled: data.bookingEnabled !== false,
+            bookingClosedMessage: parseLoc(data.bookingClosedMessage),
           });
         }
       })
@@ -113,7 +118,75 @@ export default function AdminSettingsPage() {
       )}
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Ümumi Məlumatlar */}
+        {/* upravleniye bronyu */}
+        <div className="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm space-y-4 md:col-span-2">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div
+                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                  form.bookingEnabled
+                    ? "bg-emerald-50 text-emerald-600"
+                    : "bg-rose-50 text-rose-600"
+                }`}
+              >
+                {form.bookingEnabled ? <Unlock className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-[#1e325c]">Onlayn Otaq Bronu</h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  {form.bookingEnabled
+                    ? "Açıqdır: müştərilər otaqları onlayn bron edə bilərlər."
+                    : "Bağlıdır: müştərilər otaq bron edə bilməzlər."}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={form.bookingEnabled}
+              onClick={() => setForm({ ...form, bookingEnabled: !form.bookingEnabled })}
+              className={`relative inline-flex h-8 w-16 shrink-0 items-center rounded-full transition-colors cursor-pointer ${
+                form.bookingEnabled ? "bg-emerald-500" : "bg-rose-500"
+              }`}
+            >
+              <span
+                className={`inline-block h-6 w-6 transform rounded-full bg-white shadow-sm transition-transform ${
+                  form.bookingEnabled ? "translate-x-9" : "translate-x-1"
+                }`}
+              />
+            </button>
+          </div>
+
+          <div className="space-y-1 pt-2 border-t border-stone-100">
+            <label className="text-xs font-bold text-stone-500">
+              Bron bağlı olduqda göstəriləcək bildiriş [{formLang.toUpperCase()}] (istəyə bağlı)
+            </label>
+            <input
+              type="text"
+              value={form.bookingClosedMessage?.[formLang] || ""}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  bookingClosedMessage: {
+                    ...form.bookingClosedMessage,
+                    [formLang]: e.target.value,
+                  },
+                })
+              }
+              placeholder={
+                formLang === "ru"
+                  ? "Онлайн-бронирование временно закрыто. Свяжитесь с нами по телефону."
+                  : formLang === "en"
+                  ? "Online booking is temporarily closed. Please call reception."
+                  : "Otaqların onlayn bronu müvəqqəti olaraq dayandırılıb. Ətraflı məlumat üçün zəng edin."
+              }
+              className="w-full px-3 py-2.5 bg-stone-50 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-[#00b5d5]"
+            />
+          </div>
+        </div>
+
+        {/* obshiye danniye */}
         <div className="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm space-y-4">
           <h3 className="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">Ümumi Məlumatlar</h3>
           

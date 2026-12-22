@@ -18,7 +18,7 @@ export default function AquaparkPage() {
         variant="aquapark"
         imageClassName="object-cover object-[50%_0%] translate-y-20 md:translate-y-0 md:object-center"
       />
-      <div className="py-12 bg-white">
+      <div className="bg-white">
         <AquaparkComponent />
       </div>
     </div>

@@ -3,11 +3,32 @@ import { bookingConfirmedEmail } from "@/lib/emails/booking-confirmed";
 import { sendMail } from "@/lib/send-email";
 import Booking from "@/models/Booking";
 import Room from "@/models/Room";
+import Settings from "@/models/Settings";
 import { NextResponse } from "next/server";
 
 export class BookingController {
   static async create(req: Request) {
     const body = await req.json();
+
+    // proveryaem zakrita li bron v adminke
+    const siteSettings = await Settings.findOne().lean() as any;
+    if (siteSettings && siteSettings.bookingEnabled === false) {
+      const lang = (body.language as "az" | "en" | "ru") || "az";
+      const customMsg = siteSettings.bookingClosedMessage?.[lang]?.trim();
+      const defaultMsg =
+        lang === "ru"
+          ? "Онлайн-бронирование номеров временно закрыто."
+          : lang === "en"
+          ? "Online room booking is temporarily closed."
+          : "Otaqların onlayn rezervasiyası müvəqqəti olaraq dayandırılıb.";
+      return NextResponse.json(
+        {
+          success: false,
+          message: customMsg || defaultMsg,
+        },
+        { status: 403 },
+      );
+    }
 
     const { room, guestName, email, phone, checkIn, checkOut, notes } = body;
 

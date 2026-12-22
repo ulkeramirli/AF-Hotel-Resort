@@ -16,7 +16,6 @@ export default function FloatingActions() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // All hooks must be called before any early returns (Rules of Hooks)
   if (pathname.startsWith('/admin') || pathname.startsWith('/auth') || pathname.startsWith('/login')) return null;
 
   const hasSocials = settings?.instagram || settings?.facebook || settings?.tiktok;
@@ -32,7 +31,6 @@ export default function FloatingActions() {
       {/* Social media expandable panel */}
       {hasSocials && (
         <div className="flex flex-col items-end space-y-2">
-          {/* Social links — shown when expanded */}
           <div
             className={`flex flex-col items-end space-y-2 transition-all duration-300 ${
               socialOpen

@@ -18,7 +18,7 @@ export default function AboutPage() {
         variant="about"
         imageClassName="object-cover object-center"
       />
-      <div className="py-12">
+      <div>
         <AboutComponent />
       </div>
     </div>

@@ -20,8 +20,20 @@ export const metadata: Metadata = {
     locale: 'az_AZ',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Əlaqə və Ünvan | AF Hotel & Aqua Park',
+    description: 'AF Hotel & Aqua Park Novxanı ünvan, telefon nömrələri və xəritə.',
+    images: ['/AF-hero.jpg'],
+  },
   alternates: {
     canonical: 'https://afhotel.az/contacts',
+    languages: {
+      'az-AZ': 'https://afhotel.az/contacts',
+      'en-US': 'https://afhotel.az/contacts?lang=en',
+      'ru-RU': 'https://afhotel.az/contacts?lang=ru',
+      'x-default': 'https://afhotel.az/contacts',
+    },
   }
 };
 

@@ -17,7 +17,7 @@ export default function WonderlandPage() {
         imagePath="/karusel.jpg"
         variant="wonderland"
       />
-      <div className="py-12 bg-[#f8fafc]">
+      <div className="bg-[#f8fafc]">
         <WonderlandComponent />
       </div>
     </div>

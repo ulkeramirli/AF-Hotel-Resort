@@ -20,8 +20,20 @@ export const metadata: Metadata = {
     locale: 'az_AZ',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AF Park Wonderland | Əyləncə Mərkəzi - AF Hotel',
+    description: 'Hər yaşdan uşaqlar və böyüklər üçün karusellər və atraksionlar.',
+    images: ['/karusel.jpg'],
+  },
   alternates: {
     canonical: 'https://afhotel.az/wonderland',
+    languages: {
+      'az-AZ': 'https://afhotel.az/wonderland',
+      'en-US': 'https://afhotel.az/wonderland?lang=en',
+      'ru-RU': 'https://afhotel.az/wonderland?lang=ru',
+      'x-default': 'https://afhotel.az/wonderland',
+    },
   }
 };
 

@@ -11,12 +11,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import TiltCard from "./TiltCard";
 import MagneticButton from "./MagneticButton";
 import TextReveal from "./TextReveal";
+import SnowCap from "./SnowCap";
 import { getRestaurants, getRestaurantSettings } from "@/services/api";
 import type { Restaurant, MenuCategory as ApiMenuCategory, MenuItem as ApiMenuItem, RestaurantSettings } from "@/types/api";
 
 type LangType = "az" | "en" | "ru";
 
-// İkon seçimi — kateqoriya adına görə uyğun ikon qaytarır
+// ikonka po nazvaniyu kateqorii
 function getCategoryIcon(name: string) {
   const lower = name.toLowerCase();
   if (lower.includes("bar") || lower.includes("kokteyl") || lower.includes("cocktail") || lower.includes("şərab") || lower.includes("wine")) return Wine;
@@ -167,7 +168,7 @@ export default function Restoran() {
     return obj[l] || obj.az || "";
   };
 
-  // İş saatları schedule array olaraq formatla
+  // chasi raboti v massiv
   const getSchedule = () => {
     if (!currentRestaurant?.workingHours) return [];
     const wh = currentRestaurant.workingHours;
@@ -200,10 +201,10 @@ export default function Restoran() {
   const schedule = getSchedule();
 
   return (
-    <section id="restoran" className="pt-12 pb-16 md:pt-20 md:pb-24 bg-transparent scroll-mt-20">
+    <section id="restoran" className="pt-12 pb-16 md:pt-20 md:pb-24 bg-transparent scroll-mt-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 space-y-12 md:space-y-16">
         
-        {/* Header & Tabs Container */}
+        {/* zaqolovok i tabi */}
         <div className="flex flex-col items-center justify-center mb-16 gap-10 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -264,12 +265,19 @@ export default function Restoran() {
                     <button
                       key={i}
                       onClick={() => handleRestaurantChange(i)}
-                      className={`relative p-3 md:p-5 rounded-xl md:rounded-3xl flex flex-col items-center md:items-start text-center md:text-left gap-1 transition-all cursor-pointer flex-1 shrink-0 min-w-35 md:min-w-0 ${
+                      className={`relative p-3 md:p-5 rounded-xl md:rounded-3xl flex flex-col items-center md:items-start text-center md:text-left gap-1 transition-colors cursor-pointer flex-1 shrink-0 min-w-35 md:min-w-0 ${
                         isActive
-                          ? "bg-white shadow-[0_8px_30px_rgb(0,0,0,0.08)] border border-stone-100 scale-[1.02]"
+                          ? "border border-stone-100"
                           : "hover:bg-white/60 border border-transparent"
                       }`}
                     >
+                      {isActive && (
+                        <motion.div
+                          layoutId="restoranActiveTab"
+                          transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                          className="absolute inset-0 bg-white rounded-xl md:rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] -z-10"
+                        />
+                      )}
                       <div className="flex items-center gap-1.5 md:gap-2">
                         <IconComponent className={`w-3.5 h-3.5 md:w-4 md:h-4 ${isActive ? "text-[#00b5d5]" : "text-stone-400"}`} />
                         <span className={`text-[12px] md:text-[13px] font-semibold tracking-wide ${isActive ? "text-[#1e325c]" : "text-stone-500"}`}>
@@ -287,11 +295,25 @@ export default function Restoran() {
           )}
         </div>
 
-        {/* Əsas Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* osnovnaya setka */}
+        <AnimatePresence mode="wait">
+        <motion.div
+          key={activeRest}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+        >
           
-          {/* Sol info panel */}
-          <ScrollReveal direction="left" delay={0.3} className="lg:col-span-5 space-y-6">
+          {/* levaya panel */}
+          <motion.div
+            initial={{ opacity: 0, x: -42, scale: 0.96 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 space-y-6 will-change-transform"
+          >
             <div className="relative h-64 sm:h-80 w-full rounded-3xl overflow-hidden shadow-md group">
               {currentRestaurant.image ? (
                 <Image
@@ -300,7 +322,7 @@ export default function Restoran() {
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   priority
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
               ) : (
                 <div className="w-full h-full bg-linear-to-br from-[#1e325c] to-[#00b5d5]" />
@@ -326,10 +348,17 @@ export default function Restoran() {
                   </h4>
                   <div className="space-y-2 bg-stone-50/50 p-3 rounded-xl border border-stone-100">
                     {schedule.map((s, i) => (
-                      <div key={i} className="flex justify-between text-xs">
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, x: -16 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: "some" }}
+                        transition={{ duration: 0.55, delay: 0.2 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                        className="flex justify-between text-xs"
+                      >
                         <span className="text-stone-500 font-medium">{s.meal}</span>
                         <span className="font-bold text-[#1e325c]">{s.time}</span>
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
                 </div>
@@ -350,10 +379,16 @@ export default function Restoran() {
                 </div>
               )}
             </div>
-          </ScrollReveal>
+          </motion.div>
 
-          {/* Sağ hissə: Onlayn Menyu Təqdimatı */}
-          <ScrollReveal direction="right" delay={0.4} className="lg:col-span-7">
+          {/* pravaya panel menyu */}
+          <motion.div
+            initial={{ opacity: 0, x: 48, rotateY: -10, transformPerspective: 1200 }}
+            whileInView={{ opacity: 1, x: 0, rotateY: 0, transformPerspective: 1200 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 will-change-transform"
+          >
             <div className="bg-white rounded-4xl p-6 sm:p-8 md:p-10 border border-stone-100 shadow-sm relative overflow-hidden flex flex-col justify-between group">
               <div className="absolute top-0 right-0 w-72 h-72 bg-[#00b5d5]/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -379,16 +414,18 @@ export default function Restoran() {
                   href="https://menu.afhotel.az/#"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1e325c] hover:bg-[#00b5d5] text-white text-xs sm:text-sm font-semibold transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99] group/btn cursor-pointer"
+                  className="relative inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1e325c] hover:bg-[#00b5d5] text-white text-xs sm:text-sm font-semibold transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99] group/btn cursor-pointer"
                 >
+                  <SnowCap compact />
                   <span>{c.menuShowcaseBtn}</span>
                   <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
                 </a>
               </div>
             </div>
-          </ScrollReveal>
+          </motion.div>
 
-        </div>
+        </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

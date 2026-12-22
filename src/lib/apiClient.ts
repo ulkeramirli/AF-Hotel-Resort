@@ -1,6 +1,6 @@
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api";
  
-// ─── Types ───────────────────────────────────────────────────
+// Types
 export interface ApiResponse<T = unknown> {
   success: boolean;
   data?: T;
@@ -48,7 +48,6 @@ export interface Review {
   userEmail: string;
 }
  
-// ─── API Error class ─────────────────────────────────────────
 export class ApiError extends Error {
   constructor(
     public statusCode: number,
@@ -60,8 +59,6 @@ export class ApiError extends Error {
   }
 }
  
-// ─── Token helpers ───────────────────────────────────────────
-// Token is stored after login. Replace with NextAuth session if integrated.
 let _token: string | null = null;
  
 export const setAuthToken = (token: string) => {
@@ -86,7 +83,6 @@ export const clearAuthToken = () => {
   }
 };
  
-// ─── Core fetch wrapper ──────────────────────────────────────
 async function request<T>(
   path: string,
   options: RequestInit = {},
@@ -110,7 +106,6 @@ async function request<T>(
     headers,
   });
  
-  // Handle non-JSON responses
   const contentType = res.headers.get("content-type");
   const isJson = contentType?.includes("application/json");
   const body = isJson ? await res.json() : await res.text();
@@ -130,7 +125,6 @@ async function request<T>(
   return body as T;
 }
  
-// Human-readable fallback messages for HTTP status codes
 function getStatusMessage(status: number): string {
   const messages: Record<number, string> = {
     400: "Məlumatlar yanlışdır",
@@ -145,7 +139,7 @@ function getStatusMessage(status: number): string {
   return messages[status] || "Gözlənilməz xəta baş verdi";
 }
  
-// ─── AUTH ENDPOINTS ──────────────────────────────────────────
+// AUTH ENDPOINTS
 // POST /auth/register
 export async function registerUser(payload: {
   name: string;
@@ -173,7 +167,7 @@ export async function loginUser(payload: {
   return res.data!;
 }
  
-// GET /profile  ← requires Bearer token
+// GET /profile
 export async function getProfile(): Promise<User> {
   const res = await request<{ success: boolean; data: User }>(
     "/profile",
@@ -183,20 +177,20 @@ export async function getProfile(): Promise<User> {
   return res.data!;
 }
  
-// ─── ROOMS ENDPOINTS ─────────────────────────────────────────
-// GET /rooms — public
+// ROOMS ENDPOINTS
+// GET /rooms - public
 export async function getRooms(): Promise<Room[]> {
   const res = await request<{ success: boolean; rooms: Room[] }>("/rooms");
   return res.rooms;
 }
  
-// GET /rooms/:id — public
+// GET /rooms/:id - public
 export async function getRoomById(id: string): Promise<Room> {
   const res = await request<{ success: boolean; room: Room }>(`/rooms/${id}`);
   return res.room;
 }
  
-// POST /rooms — Admin only
+// POST /rooms - Admin only
 export async function createRoom(
   payload: Omit<Room, "_id" | "isAvailable" | "createdBy" | "createdAt" | "updatedAt">
 ): Promise<Room> {
@@ -208,7 +202,7 @@ export async function createRoom(
   return res.room;
 }
  
-// PUT /rooms/:id — Admin only
+// PUT /rooms/:id - Admin only
 export async function updateRoom(
   id: string,
   payload: Partial<Room>
@@ -221,13 +215,13 @@ export async function updateRoom(
   return res.room;
 }
  
-// DELETE /rooms/:id — Admin only
+// DELETE /rooms/:id - Admin only
 export async function deleteRoom(id: string): Promise<void> {
   await request(`/rooms/${id}`, { method: "DELETE" }, true);
 }
  
-// ─── REVIEWS ENDPOINTS ───────────────────────────────────────
-// GET /reviews — public
+// REVIEWS ENDPOINTS
+// GET /reviews - public
 export async function getReviews(): Promise<Review[]> {
   return request<Review[]>("/reviews");
 }
@@ -246,7 +240,6 @@ export async function createReview(payload: {
   });
 }
  
-// PUT /admin/reviews/:id/reply — Admin only
 export async function replyToReview(
   id: string,
   replyText: string
@@ -257,12 +250,3 @@ export async function replyToReview(
     true
   );
 }
- 
-// ─── FUTURE ENDPOINTS (add when backend provides them) ───────
-// TODO: Bookings - awaiting backend
-// export async function createBooking(payload: BookingPayload): Promise<Booking> { ... }
-// export async function getBookings(): Promise<Booking[]> { ... }
-// export async function getMyBookings(): Promise<Booking[]> { ... }
- 
-// TODO: Messages/Contact - awaiting backend
-// export async function sendContactMessage(payload: ContactPayload): Promise<void> { ... }

@@ -63,7 +63,7 @@ function authHeaders(): HeadersInit {
   };
 }
 
-// ─── AUTH ───
+// AUTH
 export async function login(email: string, password: string) {
   const res = await fetch(`${BASE}/login`, {
     method: "POST",
@@ -165,9 +165,7 @@ export async function updateProfile(name: string, email: string): Promise<any> {
 export async function loginWithGoogle(
   name?: string,
   email?: string,
-): Promise<any> {
-  // Simulated Google login: if user exists → log in, else → register
-  try {
+): Promise<any> {  try {
     const res = await fetch(`${BASE}/auth/google`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -197,7 +195,7 @@ function normalizeI18n(field: any, defaultText = ""): { az: string; en: string; 
   };
 }
 
-// ─── PUBLIC ROOM TYPES (for frontend pages) ───
+// PUBLIC ROOM TYPES (for frontend pages)
 const publicRoomsCache = new Map<string, PublicRoom>();
 
 export interface PublicRoom {
@@ -220,14 +218,11 @@ export interface PublicRoom {
   rulesCheckOut?: string;
 }
 
-// Validate image URL — reject single-segment hostnames like "image.jpg"
 function isValidImageUrl(url: string): boolean {
   try {
     const u = new URL(url);
-    // Hostname must contain at least one dot AND not just be a file extension pretending to be a host
     const host = u.hostname;
     if (!host.includes(".")) return false;
-    // Reject hostnames that look like filenames (e.g. "image.jpg")
     if (/^[^.]+\.(jpg|jpeg|png|webp|gif|svg|bmp)$/i.test(host)) return false;
     return true;
   } catch {
@@ -298,10 +293,7 @@ export async function getPublicRooms(): Promise<PublicRoom[]> {
   } catch {
     return [];
   }
-}
-
-// GET /api/room-settings → { success, settings }
-let roomSettingsCache: RoomSettings | null = null;
+}let roomSettingsCache: RoomSettings | null = null;
 export async function getRoomSettings(): Promise<RoomSettings> {
   if (typeof window !== "undefined" && roomSettingsCache) return roomSettingsCache;
   const res = await fetch(`${BASE}/room-settings`);
@@ -310,10 +302,7 @@ export async function getRoomSettings(): Promise<RoomSettings> {
     throw new Error(data.message || "Tənzimləmələr yüklənmədi");
   if (typeof window !== "undefined") roomSettingsCache = data.settings;
   return data.settings;
-}
-
-// PATCH /api/room-settings → { success, settings }
-export async function updateRoomSettings(
+}export async function updateRoomSettings(
   payload: Partial<RoomSettings>,
 ): Promise<RoomSettings> {
   const res = await fetch(`${BASE}/room-settings`, {
@@ -392,17 +381,12 @@ export async function getPublicRoomById(
   }
 }
 
-// ─── ROOMS ───
-// GET /api/rooms → { success, rooms[] }
-export async function getRooms(): Promise<Room[]> {
+// ROOMSexport async function getRooms(): Promise<Room[]> {
   const res = await fetch(`${BASE}/rooms`, { headers: authHeaders() });
   const data = await safeJson(res);
   if (!data.success) throw new Error(data.message || "Otaqlar yüklənmədi");
   return data.rooms ?? [];
-}
-
-// POST /api/rooms → { success, room }
-export async function createRoom(payload: Partial<Room>) {
+}export async function createRoom(payload: Partial<Room>) {
   const res = await fetch(`${BASE}/rooms`, {
     method: "POST",
     headers: authHeaders(),
@@ -411,10 +395,7 @@ export async function createRoom(payload: Partial<Room>) {
   const data = await safeJson(res);
   if (!data.success) throw new Error(data.message || "Otaq yaradılmadı");
   return data;
-}
-
-// PUT /api/rooms/[id] → { success, room }
-export async function updateRoom(id: string, payload: Partial<Room>) {
+}export async function updateRoom(id: string, payload: Partial<Room>) {
   const res = await fetch(`${BASE}/rooms/${id}`, {
     method: "PUT",
     headers: authHeaders(),
@@ -423,10 +404,7 @@ export async function updateRoom(id: string, payload: Partial<Room>) {
   const data = await safeJson(res);
   if (!data.success) throw new Error(data.message || "Otaq yenilənmədi");
   return data;
-}
-
-// DELETE /api/rooms/[id] → { success, message }
-export async function deleteRoom(id: string) {
+}export async function deleteRoom(id: string) {
   const res = await fetch(`${BASE}/rooms/${id}`, {
     method: "DELETE",
     headers: authHeaders(),
@@ -436,9 +414,7 @@ export async function deleteRoom(id: string) {
   return data;
 }
 
-// ─── ROOM TYPES ───
-// GET /api/room-types → { success, roomTypes[] }
-let roomTypesCache: RoomType[] | null = null;
+// ROOM TYPESlet roomTypesCache: RoomType[] | null = null;
 export async function getRoomTypes(): Promise<RoomType[]> {
   if (typeof window !== "undefined" && roomTypesCache) return roomTypesCache;
   try {
@@ -454,10 +430,7 @@ export async function getRoomTypes(): Promise<RoomType[]> {
     console.error("Failed to parse roomTypes JSON:", error);
     return [];
   }
-}
-
-// POST /api/room-types → { success, roomType }
-export async function createRoomType(name: any) {
+}export async function createRoomType(name: any) {
   const res = await fetch(`${BASE}/room-types`, {
     method: "POST",
     headers: authHeaders(),
@@ -467,10 +440,7 @@ export async function createRoomType(name: any) {
   if (!data.success) throw new Error(data.message || "Kateqoriya yaradılmadı");
   if (typeof window !== 'undefined') roomTypesCache = null;
   return data;
-}
-
-// PUT /api/room-types/[id] → { success, roomType }
-export async function updateRoomType(id: string, name: any) {
+}export async function updateRoomType(id: string, name: any) {
   const res = await fetch(`${BASE}/room-types/${id}`, {
     method: "PUT",
     headers: authHeaders(),
@@ -492,10 +462,7 @@ export async function reorderRoomTypes(order: { id: string; order: number }[]) {
   if (!data.success) throw new Error(data.message || "Kateqoriyalar sıralanmadı");
   if (typeof window !== 'undefined') roomTypesCache = null;
   return data;
-}
-
-// DELETE /api/room-types/[id]
-export async function deleteRoomType(id: string) {
+}export async function deleteRoomType(id: string) {
   const res = await fetch(`${BASE}/room-types/${id}`, {
     method: "DELETE",
     headers: authHeaders(),
@@ -506,9 +473,7 @@ export async function deleteRoomType(id: string) {
   return data;
 }
 
-// ─── ACTIVITIES ───
-// GET /api/activities → { success, activities[] }
-let activitiesCache: Activity[] | null = null;
+// ACTIVITIESlet activitiesCache: Activity[] | null = null;
 export async function getActivities(): Promise<Activity[]> {
   if (typeof window !== "undefined" && activitiesCache) return activitiesCache;
   try {
@@ -524,10 +489,7 @@ export async function getActivities(): Promise<Activity[]> {
     console.error("Failed to parse activities JSON:", error);
     return [];
   }
-}
-
-// POST /api/activities → { success, activity }
-export async function createActivity(payload: Partial<Activity>) {
+}export async function createActivity(payload: Partial<Activity>) {
   const res = await fetch(`${BASE}/activities`, {
     method: "POST",
     headers: authHeaders(),
@@ -537,10 +499,7 @@ export async function createActivity(payload: Partial<Activity>) {
   if (!data.success) throw new Error(data.message || "Fəaliyyət yaradılmadı");
   if (typeof window !== 'undefined') activitiesCache = null;
   return data;
-}
-
-// PUT /api/activities/[id] → { success, activity }
-export async function updateActivity(id: string, payload: Partial<Activity>) {
+}export async function updateActivity(id: string, payload: Partial<Activity>) {
   const res = await fetch(`${BASE}/activities/${id}`, {
     method: "PUT",
     headers: authHeaders(),
@@ -550,10 +509,7 @@ export async function updateActivity(id: string, payload: Partial<Activity>) {
   if (!data.success) throw new Error(data.message || "Fəaliyyət yenilənmədi");
   if (typeof window !== 'undefined') activitiesCache = null;
   return data;
-}
-
-// DELETE /api/activities/[id]
-export async function deleteActivity(id: string) {
+}export async function deleteActivity(id: string) {
   const res = await fetch(`${BASE}/activities/${id}`, {
     method: "DELETE",
     headers: authHeaders(),
@@ -564,9 +520,7 @@ export async function deleteActivity(id: string) {
   return data;
 }
 
-// ─── ACTIVITY CATEGORIES ───
-// GET /api/activity-categories → { success, categories[] }
-let activityCategoriesCache: ActivityCategory[] | null = null;
+// ACTIVITY CATEGORIESlet activityCategoriesCache: ActivityCategory[] | null = null;
 export async function getActivityCategories(): Promise<ActivityCategory[]> {
   if (typeof window !== "undefined" && activityCategoriesCache) return activityCategoriesCache;
   const res = await fetch(`${BASE}/activity-categories`, {
@@ -577,10 +531,7 @@ export async function getActivityCategories(): Promise<ActivityCategory[]> {
     throw new Error(data.message || "Kateqoriyalar yüklənmədi");
   if (typeof window !== "undefined") activityCategoriesCache = data.categories ?? [];
   return data.categories ?? [];
-}
-
-// POST /api/activity-categories → { success, category }
-export async function createActivityCategory(
+}export async function createActivityCategory(
   payload: Partial<ActivityCategory>,
 ) {
   const res = await fetch(`${BASE}/activity-categories`, {
@@ -592,10 +543,7 @@ export async function createActivityCategory(
   if (!data.success) throw new Error(data.message || "Kateqoriya yaradılmadı");
   if (typeof window !== 'undefined') activityCategoriesCache = null;
   return data;
-}
-
-// PUT /api/activity-categories/[id]
-export async function updateActivityCategory(
+}export async function updateActivityCategory(
   id: string,
   payload: Partial<ActivityCategory>,
 ) {
@@ -608,10 +556,7 @@ export async function updateActivityCategory(
   if (!data.success) throw new Error(data.message || "Kateqoriya yenilənmədi");
   if (typeof window !== 'undefined') activityCategoriesCache = null;
   return data;
-}
-
-// DELETE /api/activity-categories/[id]
-export async function deleteActivityCategory(id: string) {
+}export async function deleteActivityCategory(id: string) {
   const res = await fetch(`${BASE}/activity-categories/${id}`, {
     method: "DELETE",
     headers: authHeaders(),
@@ -620,10 +565,7 @@ export async function deleteActivityCategory(id: string) {
   if (!data.success) throw new Error(data.message || "Kateqoriya silinmədi");
   if (typeof window !== 'undefined') activityCategoriesCache = null;
   return data;
-}
-
-// GET /api/activity-settings → { success, settings }
-let activitySettingsCache: ActivitySettings | null = null;
+}let activitySettingsCache: ActivitySettings | null = null;
 export async function getActivitySettings(): Promise<ActivitySettings> {
   if (typeof window !== "undefined" && activitySettingsCache) return activitySettingsCache;
   const res = await fetch(`${BASE}/activity-settings`);
@@ -632,10 +574,7 @@ export async function getActivitySettings(): Promise<ActivitySettings> {
     throw new Error(data.message || "Tənzimləmələr yüklənmədi");
   if (typeof window !== "undefined") activitySettingsCache = data.settings;
   return data.settings;
-}
-
-// PATCH /api/activity-settings → { success, settings }
-export async function updateActivitySettings(
+}export async function updateActivitySettings(
   payload: Partial<ActivitySettings>,
 ): Promise<ActivitySettings> {
   const res = await fetch(`${BASE}/activity-settings`, {
@@ -648,10 +587,7 @@ export async function updateActivitySettings(
     throw new Error(data.message || "Tənzimləmələr yenilənmədi");
   if (typeof window !== 'undefined') activitySettingsCache = null;
   return data.settings;
-}
-
-// GET /api/bookings → { success, page, limit, total, totalPages, bookings[] }
-export async function getBookings(): Promise<Booking[]> {
+}export async function getBookings(): Promise<Booking[]> {
   const res = await fetch(`${BASE}/bookings?limit=100`, {
     headers: authHeaders(),
   });
@@ -683,10 +619,7 @@ export async function createPayment(payload: any): Promise<any> {
       message: error.message,
     };
   }
-}
-
-// PATCH /api/bookings/[id] → { success, message, booking }
-export async function updateBooking(id: string, payload: unknown) {
+}export async function updateBooking(id: string, payload: unknown) {
   const res = await fetch(`${BASE}/bookings/${id}`, {
     method: "PATCH",
     headers: authHeaders(),
@@ -695,10 +628,7 @@ export async function updateBooking(id: string, payload: unknown) {
   const data = await safeJson(res);
   if (!data.success) throw new Error(data.message || "Bron yenilənmədi");
   return data;
-}
-
-// DELETE /api/bookings/[id]
-export async function deleteBooking(id: string) {
+}export async function deleteBooking(id: string) {
   const res = await fetch(`${BASE}/bookings/${id}`, {
     method: "DELETE",
     headers: authHeaders(),
@@ -708,17 +638,10 @@ export async function deleteBooking(id: string) {
   return data;
 }
 
-// ─── REVIEWS ───
-// GET /api/reviews → { success, totalReviews, review[] }  ← KEY IS "review" (singular)
-export async function getReviews(): Promise<Review[]> {
+// REVIEWSexport async function getReviews(): Promise<Review[]> {
   const res = await fetch(`${BASE}/reviews`, { headers: authHeaders() });
-  const data = await safeJson(res);
-  // Backend returns key "review" (singular), not "reviews"
-  return data.review ?? data.reviews ?? [];
-}
-
-// GET /api/admin/reviews → all reviews regardless of status (admin only)
-export async function getAllReviews(): Promise<Review[]> {
+  const data = await safeJson(res);  return data.review ?? data.reviews ?? [];
+}export async function getAllReviews(): Promise<Review[]> {
   const res = await fetch(`${BASE}/admin/reviews`, { headers: authHeaders() });
   const data = await safeJson(res);
   return data.reviews ?? data.review ?? [];
@@ -735,10 +658,7 @@ export async function createReview(payload: {
     body: JSON.stringify(payload),
   });
   return res.json();
-}
-
-// PUT /api/reviews/[id] → { success, review }
-export async function updateReviewStatus(
+}export async function updateReviewStatus(
   id: string,
   status: string,
   adminReply?: string,
@@ -754,10 +674,7 @@ export async function updateReviewStatus(
   const data = await safeJson(res);
   if (!data.success) throw new Error(data.message || "Rəy yenilənmədi");
   return data;
-}
-
-// DELETE /api/reviews/[id]
-export async function deleteReview(id: string) {
+}export async function deleteReview(id: string) {
   const res = await fetch(`${BASE}/reviews/${id}`, {
     method: "DELETE",
     headers: authHeaders(),
@@ -767,9 +684,7 @@ export async function deleteReview(id: string) {
   return data;
 }
 
-// ─── FAQS ───
-// GET /api/faqs → { success, faq[] }  ← KEY IS "faq" (singular)
-let faqsCache: Faq[] | null = null;
+// FAQSlet faqsCache: Faq[] | null = null;
 export async function getFaqs(): Promise<Faq[]> {
   if (typeof window !== "undefined" && faqsCache) return faqsCache;
   const res = await fetch(`${BASE}/faqs`, { headers: authHeaders() });
@@ -777,10 +692,7 @@ export async function getFaqs(): Promise<Faq[]> {
   const faqs = data.faq ?? data.faqs ?? [];
   if (typeof window !== "undefined") faqsCache = faqs;
   return faqs;
-}
-
-// POST /api/faqs → { success, faq }
-export async function createFaq(payload: Partial<Faq>) {
+}export async function createFaq(payload: Partial<Faq>) {
   const res = await fetch(`${BASE}/faqs`, {
     method: "POST",
     headers: authHeaders(),
@@ -790,10 +702,7 @@ export async function createFaq(payload: Partial<Faq>) {
   if (!data.success) throw new Error(data.message || "Sual yaradılmadı");
   if (typeof window !== 'undefined') faqsCache = null;
   return data;
-}
-
-// PUT /api/faqs/[id]
-export async function updateFaq(id: string, payload: Partial<Faq>) {
+}export async function updateFaq(id: string, payload: Partial<Faq>) {
   const res = await fetch(`${BASE}/faqs/${id}`, {
     method: "PUT",
     headers: authHeaders(),
@@ -803,10 +712,7 @@ export async function updateFaq(id: string, payload: Partial<Faq>) {
   if (!data.success) throw new Error(data.message || "Sual yenilənmədi");
   if (typeof window !== 'undefined') faqsCache = null;
   return data;
-}
-
-// DELETE /api/faqs/[id]
-export async function deleteFaq(id: string) {
+}export async function deleteFaq(id: string) {
   const res = await fetch(`${BASE}/faqs/${id}`, {
     method: "DELETE",
     headers: authHeaders(),
@@ -817,9 +723,7 @@ export async function deleteFaq(id: string) {
   return data;
 }
 
-// ─── TICKETS ───
-// GET /api/tickets → { success, tickets[] }
-let ticketsCache: Ticket[] | null = null;
+// TICKETSlet ticketsCache: Ticket[] | null = null;
 export async function getTickets(): Promise<Ticket[]> {
   if (typeof window !== "undefined" && ticketsCache) return ticketsCache;
   const res = await fetch(`${BASE}/tickets`, { headers: authHeaders() });
@@ -827,10 +731,7 @@ export async function getTickets(): Promise<Ticket[]> {
   if (!data.success) throw new Error(data.message || "Biletlər yüklənmədi");
   if (typeof window !== "undefined") ticketsCache = data.tickets ?? [];
   return data.tickets ?? [];
-}
-
-// POST /api/tickets → { success, ticket }
-export async function createTicket(payload: Partial<Ticket>) {
+}export async function createTicket(payload: Partial<Ticket>) {
   const res = await fetch(`${BASE}/tickets`, {
     method: "POST",
     headers: authHeaders(),
@@ -840,10 +741,7 @@ export async function createTicket(payload: Partial<Ticket>) {
   if (!data.success) throw new Error(data.message || "Bilet yaradılmadı");
   if (typeof window !== 'undefined') ticketsCache = null;
   return data;
-}
-
-// PUT /api/tickets/[id]
-export async function updateTicket(id: string, payload: Partial<Ticket>) {
+}export async function updateTicket(id: string, payload: Partial<Ticket>) {
   const res = await fetch(`${BASE}/tickets/${id}`, {
     method: "PUT",
     headers: authHeaders(),
@@ -853,10 +751,7 @@ export async function updateTicket(id: string, payload: Partial<Ticket>) {
   if (!data.success) throw new Error(data.message || "Bilet yenilənmədi");
   if (typeof window !== 'undefined') ticketsCache = null;
   return data;
-}
-
-// DELETE /api/tickets/[id]
-export async function deleteTicket(id: string) {
+}export async function deleteTicket(id: string) {
   const res = await fetch(`${BASE}/tickets/${id}`, {
     method: "DELETE",
     headers: authHeaders(),
@@ -867,13 +762,15 @@ export async function deleteTicket(id: string) {
   return data;
 }
 
-// ─── SETTINGS ───
-// GET /api/settings → { success, settings }
+// nastroyki
 let settingsCache: Settings | null = null;
-export async function getSettings(): Promise<Settings | null> {
-  if (typeof window !== "undefined" && settingsCache) return settingsCache;
+export async function getSettings(force = false): Promise<Settings | null> {
+  if (!force && typeof window !== "undefined" && settingsCache) return settingsCache;
   try {
-    const res = await fetch(`${BASE}/settings`, { headers: authHeaders() });
+    const res = await fetch(`${BASE}/settings`, {
+      headers: authHeaders(),
+      cache: "no-store",
+    });
     if (!res.ok) return null;
     const data = await safeJson(res);
     if (typeof window !== "undefined") settingsCache = data.settings ?? null;
@@ -883,8 +780,6 @@ export async function getSettings(): Promise<Settings | null> {
     return null;
   }
 }
-
-// PATCH /api/settings → { success, settings }
 export async function updateSettings(payload: Partial<Settings>) {
   const res = await fetch(`${BASE}/settings`, {
     method: "PATCH",
@@ -894,13 +789,14 @@ export async function updateSettings(payload: Partial<Settings>) {
   const data = await safeJson(res);
   if (!data.success)
     throw new Error(data.message || "Tənzimləmələr yadda saxlanılmadı");
-  if (typeof window !== 'undefined') settingsCache = null;
+  if (typeof window !== 'undefined') {
+    settingsCache = data.settings ?? null;
+    window.dispatchEvent(new Event("settingsUpdated"));
+  }
   return data;
 }
 
-// ─── ABOUT ───
-// GET /api/about → { success, about }
-let aboutCache: About | null = null;
+// ABOUTlet aboutCache: About | null = null;
 export async function getAbout(): Promise<About | null> {
   if (typeof window !== "undefined" && aboutCache) return aboutCache;
   try {
@@ -912,10 +808,7 @@ export async function getAbout(): Promise<About | null> {
   } catch {
     return null;
   }
-}
-
-// PATCH /api/about → { success, about }
-export async function updateAbout(payload: Partial<About>) {
+}export async function updateAbout(payload: Partial<About>) {
   const res = await fetch(`${BASE}/about`, {
     method: "PATCH",
     headers: authHeaders(),
@@ -928,10 +821,7 @@ export async function updateAbout(payload: Partial<About>) {
   return data;
 }
 
-// ─── DASHBOARD ───
-// GET /api/dashboard → { success, stats, recentBookings[], topRooms[] }
-// topRooms: [{ _id: { name, type, price }, bookings: count }]
-export async function getDashboardStats(): Promise<DashboardStats | null> {
+// DASHBOARDexport async function getDashboardStats(): Promise<DashboardStats | null> {
   try {
     const res = await fetch(`${BASE}/dashboard`, { headers: authHeaders() });
     if (!res.ok) return null;
@@ -957,9 +847,7 @@ export async function getDashboardStats(): Promise<DashboardStats | null> {
   }
 }
 
-// ─── WONDERLAND ───
-// GET /api/wonderland → { success, wonderland }
-export async function getWonderland(): Promise<Wonderland | null> {
+// WONDERLANDexport async function getWonderland(): Promise<Wonderland | null> {
   try {
     const res = await fetch(`${BASE}/wonderland`, { headers: authHeaders() });
     if (!res.ok) return null;
@@ -969,10 +857,7 @@ export async function getWonderland(): Promise<Wonderland | null> {
   } catch {
     return null;
   }
-}
-
-// PATCH /api/wonderland → { success, wonderland }
-export async function updateWonderland(payload: Partial<Wonderland>) {
+}export async function updateWonderland(payload: Partial<Wonderland>) {
   const res = await fetch(`${BASE}/wonderland`, {
     method: "PATCH",
     headers: authHeaders(),
@@ -984,9 +869,7 @@ export async function updateWonderland(payload: Partial<Wonderland>) {
   return data;
 }
 
-// ─── RESTAURANTS ───
-// GET /api/restaurants → { success, restaurants[] }
-export async function getRestaurants(search?: string): Promise<Restaurant[]> {
+// RESTAURANTSexport async function getRestaurants(search?: string): Promise<Restaurant[]> {
   const query = search ? `?search=${encodeURIComponent(search)}` : "";
   const res = await fetch(`${BASE}/restaurants${query}`, {
     headers: authHeaders(),
@@ -994,10 +877,7 @@ export async function getRestaurants(search?: string): Promise<Restaurant[]> {
   const data = await safeJson(res);
   if (!data.success) throw new Error(data.message || "Restoranlar yüklənmədi");
   return data.restaurants ?? [];
-}
-
-// GET /api/restaurants/[id] → { success, restaurant }
-export async function getRestaurantById(
+}export async function getRestaurantById(
   id: string,
 ): Promise<Restaurant | null> {
   const res = await fetch(`${BASE}/restaurants/${id}`, {
@@ -1006,10 +886,7 @@ export async function getRestaurantById(
   const data = await safeJson(res);
   if (!data.success) throw new Error(data.message || "Restoran tapılmadı");
   return data.restaurant ?? null;
-}
-
-// POST /api/restaurants → { success, restaurant }
-export async function createRestaurant(payload: Partial<Restaurant>) {
+}export async function createRestaurant(payload: Partial<Restaurant>) {
   const res = await fetch(`${BASE}/restaurants`, {
     method: "POST",
     headers: authHeaders(),
@@ -1018,10 +895,7 @@ export async function createRestaurant(payload: Partial<Restaurant>) {
   const data = await safeJson(res);
   if (!data.success) throw new Error(data.message || "Restoran yaradılmadı");
   return data;
-}
-
-// PUT /api/restaurants/[id] → { success, restaurant }
-export async function updateRestaurant(
+}export async function updateRestaurant(
   id: string,
   payload: Partial<Restaurant>,
 ) {
@@ -1033,10 +907,7 @@ export async function updateRestaurant(
   const data = await safeJson(res);
   if (!data.success) throw new Error(data.message || "Restoran yenilənmədi");
   return data;
-}
-
-// DELETE /api/restaurants/[id]
-export async function deleteRestaurant(id: string) {
+}export async function deleteRestaurant(id: string) {
   const res = await fetch(`${BASE}/restaurants/${id}`, {
     method: "DELETE",
     headers: authHeaders(),
@@ -1044,10 +915,7 @@ export async function deleteRestaurant(id: string) {
   const data = await safeJson(res);
   if (!data.success) throw new Error(data.message || "Restoran silinmədi");
   return data;
-}
-
-// GET /api/restaurants/[id]/menu-search?q=query → { success, menu[] }
-export async function searchRestaurantMenu(
+}export async function searchRestaurantMenu(
   id: string,
   query: string,
 ): Promise<MenuCategory[]> {
@@ -1058,19 +926,13 @@ export async function searchRestaurantMenu(
   if (!data.success)
     throw new Error(data.message || "Menyü axtarışı uğursuz oldu");
   return data.menu ?? [];
-}
-
-// GET /api/restaurant-settings → { success, settings }
-export async function getRestaurantSettings(): Promise<RestaurantSettings> {
+}export async function getRestaurantSettings(): Promise<RestaurantSettings> {
   const res = await fetch(`${BASE}/restaurant-settings`);
   const data = await safeJson(res);
   if (!data.success)
     throw new Error(data.message || "Tənzimləmələr yüklənmədi");
   return data.settings;
-}
-
-// PATCH /api/restaurant-settings → { success, settings }
-export async function updateRestaurantSettings(
+}export async function updateRestaurantSettings(
   payload: Partial<RestaurantSettings>,
 ): Promise<RestaurantSettings> {
   const res = await fetch(`${BASE}/restaurant-settings`, {
@@ -1084,7 +946,7 @@ export async function updateRestaurantSettings(
   return data.settings;
 }
 
-// ─── UPLOAD ───
+// UPLOAD
 export async function uploadImage(file: File) {
   const formData = new FormData();
   formData.append("file", file);

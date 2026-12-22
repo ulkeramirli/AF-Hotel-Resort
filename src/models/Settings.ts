@@ -19,6 +19,8 @@ const settingsSchema = new mongoose.Schema(
     reception: { type: String, default: "" },
     aquapark: { type: String, default: "" },
     dining: { type: String, default: "" },
+    bookingEnabled: { type: Boolean, default: true },
+    bookingClosedMessage: localizedString,
   },
   {
     timestamps: true,

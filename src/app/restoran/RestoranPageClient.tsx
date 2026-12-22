@@ -17,7 +17,7 @@ export default function RestoranPage() {
         imagePath="/restoran1.jpg"
         variant="restoran"
       />
-      <div className="py-12 bg-white">
+      <div className="bg-white">
         <RestoranComponent />
       </div>
     </div>

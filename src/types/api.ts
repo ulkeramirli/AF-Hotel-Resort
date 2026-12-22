@@ -161,6 +161,8 @@ export interface Settings {
   reception: string;
   aquapark: string;
   dining: string;
+  bookingEnabled?: boolean;
+  bookingClosedMessage?: any;
 }
 
 export interface MenuItem {

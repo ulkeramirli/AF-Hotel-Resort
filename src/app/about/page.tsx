@@ -20,8 +20,20 @@ export const metadata: Metadata = {
     locale: 'az_AZ',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Haqqımızda | AF Hotel & Aqua Park | Novxanı',
+    description: 'Azərbaycanın ən böyük ailəvi istirahət və əyləncə mərkəzi.',
+    images: ['/AF-hero.jpg'],
+  },
   alternates: {
     canonical: 'https://afhotel.az/about',
+    languages: {
+      'az-AZ': 'https://afhotel.az/about',
+      'en-US': 'https://afhotel.az/about?lang=en',
+      'ru-RU': 'https://afhotel.az/about?lang=ru',
+      'x-default': 'https://afhotel.az/about',
+    },
   }
 };
 

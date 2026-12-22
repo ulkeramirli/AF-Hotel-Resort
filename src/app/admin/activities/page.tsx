@@ -115,7 +115,7 @@ export default function AdminActivitiesPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // ─── SETTINGS ACTIONS ───
+  // SETTINGS ACTIONS
   const handleSaveSettings = async () => {
     try {
       setSavingSettings(true);
@@ -128,7 +128,7 @@ export default function AdminActivitiesPage() {
     }
   };
 
-  // ─── ACTIVITY ACTIONS ───
+  // ACTIVITY ACTIONS
   const handleActivitySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activityForm.title.az || !activityForm.description.az || !activityForm.category) {
@@ -174,7 +174,7 @@ export default function AdminActivitiesPage() {
     }
   };
 
-  // ─── CATEGORY ACTIONS ───
+  // CATEGORY ACTIONS
   const handleCategorySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!categoryForm.name.az) {

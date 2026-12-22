@@ -13,6 +13,7 @@ import TiltCard from "./TiltCard";
 import MagneticButton from "./MagneticButton";
 import DynamicIcon from "./DynamicIcon";
 import { useCurrency } from "@/contexts/CurrencyContext";
+import SnowCap from "./SnowCap";
 
 const content = {
   az: {
@@ -114,16 +115,16 @@ export default function Wonderland() {
   };
 
   return (
-    <section id="wonderland" className="pt-12 pb-16 md:pt-20 md:pb-24 relative overflow-hidden scroll-mt-10 bg-[#f8fafc] perspective-1000">
-      {/* Background Magic Elements */}
+    <section id="wonderland" className="pt-12 pb-16 md:pt-20 md:pb-24 relative overflow-hidden scroll-mt-10 bg-[#f8fafc]">
+      {/* fon */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-[10%] left-[5%] w-[40%] h-[40%] rounded-full bg-linear-to-r from-[#00b5d5]/10 to-[#ff6c02]/5 blur-[120px]" />
-        <div className="absolute bottom-[20%] right-[5%] w-[50%] h-[50%] rounded-full bg-linear-to-l from-[#ff6c02]/10 to-transparent blur-[120px]" />
+        <div className="absolute top-[10%] left-[5%] w-72 h-72 rounded-full bg-[#00b5d5]/8 blur-3xl" />
+        <div className="absolute bottom-[20%] right-[5%] w-80 h-80 rounded-full bg-[#ff6c02]/8 blur-3xl" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10 space-y-20 md:space-y-28">
         
-        {/* Header Section */}
+        {/* shapka */}
         <div className="flex flex-col items-center text-center max-w-4xl mx-auto space-y-4">
           <ScrollReveal type="dropIn" delay={0.1}>
             <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-stone-200 shadow-sm relative overflow-hidden group">
@@ -135,15 +136,15 @@ export default function Wonderland() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal type="fadeUp" delay={0.2}>
+          <ScrollReveal type="zoomIn" delay={0.08}>
             <h2 className="text-3xl md:text-5xl lg:text-6xl font-medium text-[#1e325c] tracking-wide font-serif leading-tight relative inline-block mt-2">
               AF PARK
-              <Sparkles className="absolute -top-6 -right-10 w-8 h-8 text-[#ff6c02] opacity-70" />
+              <Sparkles className="inline-block absolute -top-6 -right-10 w-8 h-8 text-[#ff6c02] opacity-75" />
             </h2>
             <div className="mt-6 flex justify-center">
               <div className="relative group">
                 <div className="absolute inset-0 bg-linear-to-r from-[#ff6c02] to-[#ff9800] rounded-full blur-md opacity-30 group-hover:opacity-50 transition-opacity duration-500 animate-pulse" />
-                <div className="relative flex items-center gap-2.5 px-6 py-2.5 bg-white/90 backdrop-blur-md border border-[#ff6c02]/30 rounded-full shadow-[0_8px_20px_rgba(255,108,2,0.1)]">
+                <div className="relative flex items-center gap-2.5 px-6 py-2.5 bg-white/95 border border-[#ff6c02]/30 rounded-full shadow-[0_8px_20px_rgba(255,108,2,0.1)]">
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff6c02] opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ff6c02]"></span>
@@ -164,7 +165,7 @@ export default function Wonderland() {
           </ScrollReveal>
         </div>
 
-        {/* Highlights / Small Attractions */}
+        {/* malenkiye atraksioni */}
         <div className="space-y-10">
           <div className="flex items-center justify-center gap-4">
             <div className="h-px w-10 sm:w-16 bg-linear-to-r from-transparent via-[#00b5d5]/60 to-transparent shrink-0" />
@@ -184,18 +185,23 @@ export default function Wonderland() {
               ];
               const g = gradients[i % 4];
               return (
-                <TiltCard key={i} tiltAmount={4}>
-                  <ScrollReveal type="zoomIn" delay={i * 0.12}
-                    className={`h-full relative group bg-white rounded-2xl sm:rounded-3xl border border-stone-100 ${g.border} shadow-[0_4px_24px_rgba(30,50,92,0.04)] overflow-hidden transition-all duration-500 hover:shadow-[0_20px_48px_rgba(30,50,92,0.10)] hover:-translate-y-1 flex flex-col`}
-                  >
-                    {/* Top gradient stripe */}
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 26, scale: 0.94 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{
+                    duration: 0.55,
+                    ease: [0.22, 1, 0.36, 1],
+                    delay: Math.min((i % 4) * 0.07, 0.22),
+                  }}
+                  className={`h-full relative group bg-white rounded-2xl sm:rounded-3xl border border-stone-100 ${g.border} shadow-[0_4px_24px_rgba(30,50,92,0.04)] overflow-hidden transition-all duration-300 hover:shadow-[0_18px_40px_rgba(30,50,92,0.10)] hover:-translate-y-1 flex flex-col`}
+                >
                     <div className={`h-1.5 w-full bg-linear-to-r from-current to-current`} style={{ background: `linear-gradient(90deg, ${g.accent}99, ${g.accent}33)` }} />
 
-                    {/* Blurred background blob */}
                     <div className={`absolute -right-6 -top-6 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-linear-to-br ${g.bg} blur-xl group-hover:scale-125 transition-transform duration-700`} />
 
                     <div className="relative z-10 p-5 sm:p-6 flex flex-col flex-1 min-h-35 sm:min-h-40">
-                      {/* Top row: icon + number badge */}
                       <div className="flex items-start justify-between mb-4">
                         <div 
                           className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-linear-to-br ${g.bg} flex items-center justify-center border border-stone-100 shadow-sm group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500`}
@@ -206,32 +212,29 @@ export default function Wonderland() {
                         <span className={`${g.num} text-white text-[10px] sm:text-[11px] font-bold w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center shadow-md shrink-0`}>{i + 1}</span>
                       </div>
 
-                      {/* Text */}
+                      {/* tekst */}
                       <h4 className="text-[13px] sm:text-[15px] md:text-base font-bold text-[#1e325c] mb-2 leading-snug group-hover:text-[#00b5d5] transition-colors duration-300 line-clamp-2">
                         {(h?.name as any)?.[l] || (h?.name as any)?.az || 'Name'}
                       </h4>
                       <div className="text-[11px] sm:text-xs md:text-[13px] text-stone-500 leading-relaxed prose prose-stone [&>p]:mb-0 line-clamp-3" dangerouslySetInnerHTML={{ __html: (h?.description as any)?.[l] || (h?.description as any)?.az || 'Desc' }} />
 
-                      {/* Bottom accent line */}
                       <div className="mt-auto pt-4 border-t border-stone-100">
                         <div className="w-8 h-0.5 rounded-full transition-all duration-500 group-hover:w-14" style={{ background: g.accent }} />
                       </div>
                     </div>
-                  </ScrollReveal>
-                </TiltCard>
+                  </motion.div>
               );
             })}
           </div>
         </div>
 
-        {/* Dynamic Attractions Slider */}
-        <ScrollReveal type="fadeUp" delay={0.1} className="relative z-20">
+        {/* slajder atraksionov */}
+        <ScrollReveal type="fadeUp" delay={0.05} className="relative z-20">
           <div className="bg-white rounded-[3rem] p-6 md:p-12 lg:p-16 border border-stone-100 shadow-[0_20px_60px_rgba(30,50,92,0.06)] relative overflow-hidden">
             
-            {/* Background glowing blob for slider area */}
             <div className="absolute top-0 right-0 w-125 h-125 bg-linear-to-br from-[#00b5d5]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
 
-            <ScrollReveal type="fadeDown" delay={0.3} className="relative z-10 flex justify-center mb-8 md:mb-12">
+            <ScrollReveal type="fadeDown" delay={0.14} className="relative z-10 flex justify-center mb-8 md:mb-12">
               {wonderland?.bigAttractions?.length > 0 && (
                 <div className="w-full flex justify-center">
                   <CategoryTabs
@@ -259,12 +262,11 @@ export default function Wonderland() {
                       
                       <div className="relative bg-white rounded-[2.5rem] border border-stone-100 shadow-[0_10px_30px_rgba(30,50,92,0.08)] group-hover:shadow-[0_30px_60px_rgba(0,181,213,0.15)] h-full flex flex-col overflow-hidden transition-all duration-500 transform-gpu group-hover:rotate-y-2 group-hover:rotate-x-2">
                         
-                        {/* Image Container */}
+                        {/* foto */}
                         <div className="relative h-60 md:h-64 overflow-hidden bg-stone-100">
                           <Image src={game.image} alt={(game.name as any)?.[l] || (game.name as any)?.az || "Game"} fill sizes="(max-width: 640px) 85vw, 40vw" className="object-cover transition-transform duration-1000 group-hover:scale-110" />
                           <div className="absolute inset-0 bg-linear-to-t from-[#1e325c]/90 via-[#1e325c]/20 to-transparent" />
                           
-                          {/* Title overlaying image for dramatic effect */}
                           <div className="absolute bottom-6 left-6 right-6">
                             <h3 className="font-serif font-semibold text-lg md:text-xl text-white group-hover:text-[#00b5d5] transition-colors drop-shadow-lg">
                         {(game.name as any)?.[l] || (game.name as any)?.az || "Game"}
@@ -272,7 +274,7 @@ export default function Wonderland() {
                         </div>
                       </div>
 
-                      {/* Content */}
+                      {/* opisaniye */}
                       <div className="p-6 flex-1 bg-white relative">
                         <div className="absolute -top-4 right-8 w-12 h-12 bg-[#ff6c02] rounded-2xl rotate-12 flex items-center justify-center text-white shadow-[0_8px_20px_rgba(255,108,2,0.4)] group-hover:rotate-24 group-hover:scale-110 transition-all duration-500">
                           <Ticket className="w-6 h-6" />
@@ -314,9 +316,9 @@ export default function Wonderland() {
           </div>
         </ScrollReveal>
 
-        {/* Tickets & Info Area */}
+        {/* bileti i info */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-          {/* Tickets & Pricing Card */}
+          {/* blok biletov */}
           <ScrollReveal type="slideRight" delay={0.3} className="xl:col-span-7 bg-white border border-stone-100 rounded-4xl p-6 sm:p-8 relative overflow-hidden group shadow-sm flex flex-col justify-between">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#00b5d5]/5 rounded-full blur-3xl pointer-events-none" />
             
@@ -342,15 +344,16 @@ export default function Wonderland() {
                 href="https://menu.afhotel.az/#"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1e325c] hover:bg-[#00b5d5] text-white text-xs sm:text-sm font-semibold transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99] group/btn cursor-pointer"
+                className="relative inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#1e325c] hover:bg-[#00b5d5] text-white text-xs sm:text-sm font-semibold transition-all duration-300 shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99] group/btn cursor-pointer"
               >
+                <SnowCap compact />
                 <span>{c.ticketNoticeBtn}</span>
                 <ExternalLink className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" />
               </a>
             </div>
           </ScrollReveal>
 
-          {/* Special Offer & Info */}
+          {/* chasi i skidka */}
           <ScrollReveal type="slideLeft" delay={0.4} className="xl:col-span-5 flex flex-col gap-6">
             <div className="bg-white rounded-4xl p-5 md:p-6 border border-stone-100 flex items-center gap-5 shadow-sm hover:shadow-md transition-all duration-500 group">
               <div className="w-12 h-12 rounded-xl bg-stone-50 flex items-center justify-center text-[#00b5d5] shrink-0 border border-stone-200 shadow-sm group-hover:scale-110 transition-transform duration-500">  

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     url: 'https://afhotel.az/rooms',
     images: [
       {
-        url: '/rooms.jpg', // changed from AF-hotel.jpg to rooms.jpg which exists in public
+        url: '/rooms.jpg',
         width: 1200,
         height: 630,
         alt: 'Otaqlar və Koteclər - AF Hotel',
@@ -20,8 +20,20 @@ export const metadata: Metadata = {
     locale: 'az_AZ',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'AF Hotel Otaqlar və Koteclər | Novxanı',
+    description: 'Xəzər sahilində lüks otaqlar, villalar və ailəvi koteclər.',
+    images: ['/rooms.jpg'],
+  },
   alternates: {
     canonical: 'https://afhotel.az/rooms',
+    languages: {
+      'az-AZ': 'https://afhotel.az/rooms',
+      'en-US': 'https://afhotel.az/rooms?lang=en',
+      'ru-RU': 'https://afhotel.az/rooms?lang=ru',
+      'x-default': 'https://afhotel.az/rooms',
+    },
   }
 };
 

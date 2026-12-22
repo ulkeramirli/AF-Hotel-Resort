@@ -62,7 +62,7 @@
 //       <div className="max-w-7xl mx-auto px-6 lg:px-16 py-10">
 //         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
 
-//           {/* Левая часть — фото + описание */}
+//           {/* Левая часть - фото + описание */}
 //           <div className="lg:col-span-8 space-y-8">
 
 //             {/* Фото слайдер */}
@@ -175,7 +175,7 @@
 //             )}
 //           </div>
 
-//           {/* Правая часть — карточка бронирования */}
+//           {/* Правая часть - карточка бронирования */}
 //           <div className="lg:col-span-4">
 //             <div className="bg-white rounded-3xl border border-stone-100 shadow-sm p-6 sticky top-24 space-y-5">
 //               <div>

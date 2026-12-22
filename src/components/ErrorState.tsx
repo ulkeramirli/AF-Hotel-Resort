@@ -81,7 +81,7 @@ function getErrorInfo(error: unknown) {
   };
 }
  
-// ─── Skeleton loader ──────────────────────────────────────────
+// Skeleton loader
 export function RoomCardSkeleton() {
   return (
     <div className="rounded-2xl overflow-hidden bg-white shadow-sm animate-pulse">

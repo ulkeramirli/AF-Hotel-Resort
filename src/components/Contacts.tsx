@@ -3,8 +3,12 @@ import { useState, FormEvent } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useSettings } from '@/contexts/SettingsContext';
 import { createReview } from '@/services/api';
-import { Loader2 } from 'lucide-react';
+import { Loader2, ExternalLink } from 'lucide-react';
 import dynamic from 'next/dynamic';
+import ScrollReveal from './ScrollReveal';
+import TextReveal from './TextReveal';
+import SnowCap from './SnowCap';
+import { motion } from 'framer-motion';
 
 const ReCAPTCHA = dynamic(() => import('react-google-recaptcha'), { ssr: false });
 
@@ -65,16 +69,24 @@ export default function Contacts() {
       en: 'Every review helps us grow. Your notes will be carefully reviewed by our management team to enhance our services.', 
       ru: 'Каждое мнение помогает нам стать лучше. Ваш отзыв будет передан руководством для повышения качества сервиса.' 
     }[currentLang],
-    robot: { az: 'Mən robot deyiləm', en: 'I am not a robot', ru: 'Я не робот' }[currentLang]
+    robot: { az: 'Mən robot deyiləm', en: 'I am not a robot', ru: 'Я не робот' }[currentLang],
+    openMap: { az: 'Xəritədə aç', en: 'Open in Maps', ru: 'Открыть на карте' }[currentLang]
   };
 
   return (
     <section id="contacts" className="py-20 lg:py-24 bg-[#f4f1eb] text-stone-800 border-t border-stone-200/40 scroll-mt-20 select-none relative overflow-hidden">
       
-      <div className="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start relative z-10">
         
         {/* forma otzivov (sleva) */}
-        <div className="lg:col-span-5 w-full order-2 lg:order-1 sticky top-28">
+        <div className="lg:col-span-5 w-full order-2 lg:order-1 lg:sticky lg:top-28" style={{ perspective: 1200 }}>
+          <motion.div
+            initial={{ opacity: 0, x: -36, rotateY: 10, scale: 0.96 }}
+            whileInView={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="will-change-transform"
+          >
           {sent ? (
             <div className="bg-[#fdfbf7] rounded-2xl p-10 text-center border border-stone-200/80 shadow-md space-y-4 animate-fade-in">
               <div className="w-12 h-12 bg-white text-[#00b5d5] rounded-full flex items-center justify-center mx-auto text-lg shadow-sm border border-stone-100">✓</div>
@@ -135,37 +147,56 @@ export default function Contacts() {
                 <p className="text-xs text-rose-500 font-medium">{error}</p>
               )}
 
-              <button
+              <motion.button
+                whileHover={{ scale: 1.015, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: 'spring', stiffness: 360, damping: 24 }}
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#ff6c02] hover:bg-[#e55f00] disabled:bg-stone-300 text-white font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl transition-colors cursor-pointer shadow-sm flex items-center justify-center gap-2"
+                className="relative w-full bg-linear-to-r from-[#ff6c02] to-[#e55f00] hover:from-[#f26400] hover:to-[#d45500] disabled:bg-stone-300 text-white font-bold text-xs uppercase tracking-widest py-3.5 rounded-xl transition-shadow cursor-pointer shadow-sm hover:shadow-md flex items-center justify-center gap-2"
               >
+                <SnowCap compact />
                 {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : content.btn}
-              </button>
+              </motion.button>
             </form>
           )}
+          </motion.div>
         </div>
 
-        {/* information and map (right side) */}
+        {/* info i karta sprava */}
         <div className="lg:col-span-7 space-y-6 order-1 lg:order-2 lg:pl-4">
-          <div className="space-y-2 text-left">
+          <ScrollReveal type="blurUp" delay={0.05} className="space-y-2 text-left">
             <span className="text-[#00b5d5] text-[10px] font-bold tracking-widest uppercase bg-white/60 px-3 py-1 rounded-md inline-block border border-white">
               {content.tag}
             </span>
             <h2 className="text-3xl md:text-4xl font-light font-serif tracking-tight text-[#1e325c] leading-tight">
-              {content.title}
+              <TextReveal key={content.title} text={content.title} delay={0.08} />
             </h2>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-left text-xs">
-            <div className="p-4 bg-white/40 border border-white/60 rounded-xl md:col-span-2 space-y-1 backdrop-blur-xs">
+            <motion.div
+              initial={{ opacity: 0, y: 26, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -4, transition: { type: 'spring', stiffness: 300, damping: 22 } }}
+              className="p-4 bg-white/55 hover:bg-white/85 border border-white/70 rounded-xl md:col-span-2 space-y-1 backdrop-blur-xs shadow-xs hover:shadow-md transition-colors"
+            >
               <span className="block text-[9px] text-stone-400 font-bold uppercase tracking-widest">{content.loc}</span>
               <p className="text-stone-800 font-light text-sm leading-snug whitespace-pre-line">
                 {(settings?.address as any)?.[currentLang] || content.address}
               </p>
-            </div>
+            </motion.div>
 
-            <div className="p-4 bg-white/40 border border-white/60 rounded-xl space-y-1 backdrop-blur-xs">
+            <motion.div
+              initial={{ opacity: 0, y: 26, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.75, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -4, transition: { type: 'spring', stiffness: 300, damping: 22 } }}
+              className="p-4 bg-white/55 hover:bg-white/85 border border-white/70 rounded-xl space-y-1 backdrop-blur-xs shadow-xs hover:shadow-md transition-colors"
+            >
               <span className="block text-[9px] text-stone-400 font-bold uppercase tracking-widest">{content.reception}</span>
               <div className="flex flex-col space-y-0.5">
                 {settings?.reception ? (
@@ -174,36 +205,59 @@ export default function Contacts() {
                   ))
                 ) : (
                   <>
-                    <a href="tel:+994502233285" className="text-stone-900 hover:text-[#00b5d5] transition-colors font-light text-sm">+994 50 223 32 85</a>
-                    <a href="tel:+994517895555" className="text-stone-900 hover:text-[#00b5d5] transition-colors font-light text-sm">+994 51 789 55 55</a>
+                    <a href="tel:+994502233285" className="text-stone-900 hover:text-[#00b5d5] transition-colors font-light text-sm">(+994) 50 223 32 85</a>
+                    <a href="tel:+994517895555" className="text-stone-900 hover:text-[#00b5d5] transition-colors font-light text-sm">(+994) 51 789 55 55</a>
                   </>
                 )}
               </div>
-            </div>
+            </motion.div>
 
-            <div className="p-4 bg-white/40 border border-white/60 rounded-xl space-y-1 backdrop-blur-xs flex flex-col justify-between">
+            <motion.div
+              initial={{ opacity: 0, y: 26, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.75, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -4, transition: { type: 'spring', stiffness: 300, damping: 22 } }}
+              className="p-4 bg-white/55 hover:bg-white/85 border border-white/70 rounded-xl space-y-1 backdrop-blur-xs shadow-xs hover:shadow-md transition-colors flex flex-col justify-between"
+            >
               <div>
                 <span className="block text-[9px] text-stone-400 font-bold uppercase tracking-widest">Digital Concierge</span>
                 <a href={`mailto:${settings?.email || 'info@afhotel.az'}`} className="inline-block mt-0.5 text-stone-900 hover:text-[#00b5d5] transition-colors font-light text-sm underline decoration-[#00b5d5]/30 underline-offset-4">
                   {settings?.email || 'info@afhotel.az'}
                 </a>
               </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* interaktivnaya karta */}
-          <div className="w-full h-64 md:h-72 bg-stone-100 border border-white rounded-xl overflow-hidden shadow-sm relative">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3032.073400585868!2d49.7997864765691!3d40.54045514870535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1m2s9x403080641b9bf8e7%3A0x7d6f5552db6a2ecb!2sAF%20Hotel%20%26%20Aqua%20Park!5e0!3m2!1sru!2saz!4v1717500000000!5m2!1sru!2saz"
-              width="100%" 
-              height="100%" 
-              style={{ border: 0 }} 
-              allowFullScreen={true} 
-              loading="lazy" 
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0"
-            />
-          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="w-full h-72 sm:h-80 bg-stone-100 border-2 border-white ring-1 ring-stone-200/70 rounded-2xl overflow-hidden shadow-lg relative group">
+              <iframe
+                title="AF Hotel & Aqua Park Map"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3032.073400585868!2d49.7997864765691!3d40.54045514870535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1m2s9x403080641b9bf8e7%3A0x7d6f5552db6a2ecb!2sAF%20Hotel%20%26%20Aqua%20Park!5e0!3m2!1sru!2saz!4v1717500000000!5m2!1sru!2saz"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={true}
+                referrerPolicy="no-referrer-when-downgrade"
+                className="absolute inset-0 w-full h-full"
+              />
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=AF+Hotel+Aqua+Park,+Novkhani,+Azerbaijan"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 hover:bg-[#1e325c] text-[#1e325c] hover:text-white text-[11px] font-semibold shadow-md ring-1 ring-black/5 transition-colors duration-200"
+              >
+                <span>{content.openMap}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </motion.div>
         </div>
 
       </div>

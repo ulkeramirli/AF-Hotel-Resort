@@ -7,37 +7,72 @@ interface TextRevealProps {
   className?: string;
   delay?: number;
   center?: boolean;
+  centerMobile?: boolean;
 }
 
-export default function TextReveal({ text, className = '', delay = 0, center = false }: TextRevealProps) {
+const easeOut: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-
-  // Split by whitespace but keep `<br>` intact.
+export default function TextReveal({
+  text,
+  className = '',
+  delay = 0,
+  center = false,
+  centerMobile = false,
+}: TextRevealProps) {
   const words = text.split(' ').filter(Boolean);
+  const alignClass = center
+    ? 'justify-center'
+    : centerMobile
+    ? 'justify-center lg:justify-start'
+    : 'justify-start';
 
   return (
-    <div
-      style={{ display: 'flex', flexWrap: 'wrap', justifyContent: center ? 'center' : 'flex-start' }}
-      className={className}
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            delayChildren: delay,
+            staggerChildren: 0.06,
+          },
+        },
+      }}
+      className={`flex flex-wrap ${alignClass} ${className}`}
     >
       {words.map((word, index) => {
         if (word === '<br>' || word === '<br/>' || word === '<br />') {
           return <div key={index} className="w-full h-0" />;
         }
         return (
-          <span key={index} style={{ display: 'inline-block', paddingRight: '0.25em' }}>
+          <span
+            key={index}
+            className="inline-block overflow-hidden align-top pb-[0.12em] -mb-[0.04em]"
+            style={{ paddingRight: '0.26em' }}
+          >
             <motion.span
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px" }}
-              transition={{ ease: "easeOut", duration: 0.45, delay: delay + index * 0.08 }}
-              style={{ display: 'inline-block', paddingRight: '0.15em' }}
+              variants={{
+                hidden: { opacity: 0, y: '115%', rotate: 2.2 },
+                visible: {
+                  opacity: 1,
+                  y: '0%',
+                  rotate: 0,
+                  transition: {
+                    ease: easeOut,
+                    duration: 0.85,
+                  },
+                },
+              }}
+              style={{ transformOrigin: 'left bottom' }}
+              className="inline-block will-change-transform"
             >
               {word}
             </motion.span>
           </span>
         );
       })}
-    </div>
+    </motion.div>
   );
 }

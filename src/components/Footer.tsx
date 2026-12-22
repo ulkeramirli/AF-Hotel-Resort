@@ -6,6 +6,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import MagneticButton from './MagneticButton';
+import SnowCap from './SnowCap';
+import ScrollReveal from './ScrollReveal';
 import { Phone, MapPin, Clock, ArrowRight } from 'lucide-react';
 
 export default function Footer() {
@@ -30,36 +32,44 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#f4f9fa] text-[#1e325c] border-t border-stone-200/60 shadow-[0_-10px_30px_rgba(30,50,92,0.03)] overflow-hidden select-none">
-      <div className="max-w-7xl mx-auto px-6 lg:px-16 relative z-10">
+    <footer className="relative bg-[#f4f9fa] text-[#1e325c] border-t border-sky-200/60 shadow-[0_-10px_30px_rgba(30,50,92,0.03)] overflow-hidden select-none">
+      {/* zimniy uzor sverxu */}
+      <div aria-hidden="true" className="w-full overflow-hidden leading-none pointer-events-none">
+        <svg viewBox="0 0 1440 42" preserveAspectRatio="none" className="w-full h-7 sm:h-9 block">
+          <path
+            d="M0,26 Q180,6 360,24 T720,20 T1080,26 T1440,16 L1440,0 L0,0 Z"
+            fill="#ffffff"
+          />
+        </svg>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16 relative z-10">
 
-        {/* Main grid */}
+        {/* osnovnaya setka */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 py-10 lg:py-12 border-b border-[#00b5d5]/10 items-center">
 
-          {/* Brand column */}
-          <div className="lg:col-span-4 space-y-5">
+          {/* loqo i kontakti */}
+          <ScrollReveal type="fadeUp" delay={0.05} className="lg:col-span-4 space-y-5">
             <div className="relative flex items-center transform transition-transform hover:scale-105 duration-500 origin-left w-fit">
               <Image
                 src="/loqo-af.png"
                 alt="AF Hotel & Resort"
-                width={120}
-                height={50}
+                width={182}
+                height={130}
                 priority
-                className="w-24 h-auto object-contain drop-shadow-sm"
-                style={{ width: 'auto', height: 'auto' }}
+                className="h-20 sm:h-22 w-auto object-contain drop-shadow-sm"
               />
             </div>
             <p className="text-xs text-stone-600 font-light leading-relaxed max-w-sm">
               {t.footer.desc}
             </p>
 
-            {/* Contact info */}
+            {/* telefoni i adres */}
             <div className="space-y-3 pt-1">
               <a href="tel:+994502233285" className="flex items-center gap-3 text-xs text-stone-600 hover:text-[#ff6c02] transition-colors group">
                 <div className="w-7 h-7 rounded-full bg-[#00b5d5]/10 flex items-center justify-center group-hover:bg-[#ff6c02]/10 group-hover:scale-110 transition-all">
                   <Phone className="w-3 h-3 text-[#00b5d5] group-hover:text-[#ff6c02] transition-colors" />
                 </div>
-                <span className="font-medium tracking-wide">+994 50 223 32 85</span>
+                <span className="font-medium tracking-wide">(+994) 50 223 32 85</span>
               </a>
               <div className="flex items-start gap-3 text-xs text-stone-600 group">
                 <div className="w-7 h-7 rounded-full bg-[#00b5d5]/10 flex items-center justify-center shrink-0 group-hover:scale-110 transition-all">
@@ -71,7 +81,7 @@ export default function Footer() {
               </div>
             </div>
 
-            {/* Social icons */}
+            {/* socseti */}
             <div className="flex items-center gap-3.5 pt-2">
               {settings?.instagram && (
                 <a
@@ -112,10 +122,10 @@ export default function Footer() {
                 </a>
               )}
             </div>
-          </div>
+          </ScrollReveal>
 
-          {/* Navigation columns */}
-          <div className="lg:col-span-5 grid grid-cols-2 md:grid-cols-3 gap-6 text-[13px]">
+          {/* ssilki i chasi raboti */}
+          <ScrollReveal type="fadeUp" delay={0.14} className="lg:col-span-5 grid grid-cols-2 md:grid-cols-3 gap-6 text-[13px]">
             <div className="space-y-3">
               <h4 className="font-serif text-base font-semibold text-[#1e325c]">The Resort</h4>
               <div className="flex flex-col space-y-2 font-light text-stone-600">
@@ -155,10 +165,10 @@ export default function Footer() {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
-          {/* Newsletter */}
-          <div className="md:col-span-2 lg:col-span-3 space-y-3 ml-auto w-full pl-6 lg:pl-10">
+          {/* podpiska */}
+          <ScrollReveal type="fadeUp" delay={0.22} className="md:col-span-2 lg:col-span-3 space-y-3 lg:ml-auto w-full pl-0 lg:pl-8">
             <h4 className="font-serif text-base font-semibold text-[#1e325c]">{t.footer.subscribeTitle}</h4>
             <p className="text-xs text-stone-600 font-light leading-relaxed">{t.footer.subscribeDesc}</p>
 
@@ -178,8 +188,9 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={subStatus === 'loading'}
-                  className="w-full flex items-center justify-center gap-2 bg-linear-to-r from-[#ff6c02] to-[#e55f00] hover:from-[#e55f00] hover:to-[#cc5500] text-white font-medium text-xs uppercase tracking-wide px-5 py-2.5 rounded-lg transition-all cursor-pointer disabled:opacity-50 shadow-md hover:shadow-lg hover:shadow-[#ff6c02]/20 hover:-translate-y-0.5 duration-300"
+                  className="relative w-full flex items-center justify-center gap-2 bg-linear-to-r from-[#ff6c02] to-[#e55f00] hover:from-[#e55f00] hover:to-[#cc5500] text-white font-medium text-xs uppercase tracking-wide px-5 py-2.5 rounded-lg transition-all cursor-pointer disabled:opacity-50 shadow-md hover:shadow-lg hover:shadow-[#ff6c02]/20 hover:-translate-y-0.5 duration-300"
                 >
+                  <SnowCap compact />
                   {subStatus === 'loading' ? '...' : t.footer.subBtn}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -188,12 +199,16 @@ export default function Footer() {
                 <p className="text-[10px] text-emerald-600 font-medium animate-pulse pt-0.5">✓ Successfully subscribed</p>
               )}
             </form>
-          </div>
+          </ScrollReveal>
         </div>
 
-        {/* Bottom bar */}
+        {/* niz futera */}
+        <ScrollReveal type="none" delay={0.25}>
         <div className="py-4 flex flex-col md:flex-row justify-between items-center gap-3 text-[11px] text-stone-500 font-light tracking-wide">
-          <p>© {new Date().getFullYear()} {((settings?.hotelName as any)?.[currentLang] || 'AF HOTEL & AQUA PARK').toUpperCase()}. {t.footer.rights}</p>
+          <p className="flex items-center gap-1.5">
+            <span>❄️</span>
+            <span>© {new Date().getFullYear()} {((settings?.hotelName as any)?.[currentLang] || 'AF HOTEL & AQUA PARK').toUpperCase()}. {t.footer.rights}</span>
+          </p>
           <div className="flex flex-wrap justify-center gap-5">
             <Link href="/privacy" className="hover:text-[#00b5d5] transition-colors">{t.footer.privacyPolicy}</Link>
             <Link href="/terms" className="hover:text-[#00b5d5] transition-colors">{t.footer.termsOfUse}</Link>
@@ -202,7 +217,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Developer credits */}
+        {/* avtori */}
         <div className="pb-4 pt-1 border-t border-stone-200/50 flex justify-center items-center text-[11px] text-stone-400 font-light tracking-wide">
           <p>
             Site by{' '}
@@ -225,6 +240,7 @@ export default function Footer() {
             </a>
           </p>
         </div>
+        </ScrollReveal>
 
       </div>
     </footer>

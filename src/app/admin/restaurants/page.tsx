@@ -122,7 +122,7 @@ export default function AdminRestaurantsPage() {
     }
   };
 
-  // ─── RESTAURANT CRUD ───
+  // RESTAURANT CRUD
   const handleCreateRestaurant = async () => {
     if (!restForm.name.az) {
       alert("Restoran adı AZ dilində daxil edilməlidir!");
@@ -217,7 +217,7 @@ export default function AdminRestaurantsPage() {
     setMenuCategories([]);
   };
 
-  // ─── MENU CATEGORY HELPERS ───
+  // MENU CATEGORY HELPERS
   const addOrUpdateCategory = () => {
     if (!catForm.name.az) {
       alert("Kateqoriya adı AZ dilində daxil edilməlidir!");
@@ -245,7 +245,7 @@ export default function AdminRestaurantsPage() {
     setEditCatIdx(idx);
   };
 
-  // ─── MENU ITEM HELPERS ───
+  // MENU ITEM HELPERS
   const addOrUpdateItem = (catIdx: number) => {
     if (!itemForm.name.az || itemForm.price <= 0) {
       alert("Məhsul adı AZ dilində və qiyməti daxil edilməlidir!");
@@ -300,9 +300,7 @@ export default function AdminRestaurantsPage() {
     );
   }
 
-  // ════════════════════════════════════════
   //  EDIT VIEW
-  // ════════════════════════════════════════
   if (viewMode === "edit" && editingRestaurant) {
     return (
       <div className="space-y-6">
@@ -447,7 +445,7 @@ export default function AdminRestaurantsPage() {
           </div>
         </div>
 
-        {/* ════════ MENU MANAGEMENT ════════ */}
+        {/* MENU MANAGEMENT */}
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
             <h3 className="font-bold text-[#1e325c] text-lg flex items-center gap-2">
@@ -681,9 +679,7 @@ export default function AdminRestaurantsPage() {
     );
   }
 
-  // ════════════════════════════════════════
   //  LIST VIEW
-  // ════════════════════════════════════════
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">

@@ -20,8 +20,20 @@ export const metadata: Metadata = {
     locale: 'az_AZ',
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Aqua Park | Bakı və Novxanıda Su Əyləncəsi',
+    description: 'Azərbaycanın ən böyük su əyləncə mərkəzlərindən biri.',
+    images: ['/aquapark.jpg'],
+  },
   alternates: {
     canonical: 'https://afhotel.az/aquapark',
+    languages: {
+      'az-AZ': 'https://afhotel.az/aquapark',
+      'en-US': 'https://afhotel.az/aquapark?lang=en',
+      'ru-RU': 'https://afhotel.az/aquapark?lang=ru',
+      'x-default': 'https://afhotel.az/aquapark',
+    },
   }
 };
 

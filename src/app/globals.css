@@ -68,3 +68,18 @@ html, body {
   }
 }
 
+@keyframes nyTwinkle {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.12);
+  }
+  50% {
+    opacity: 0.48;
+    filter: brightness(0.88);
+  }
+}
+
+.ny-bulb {
+  animation: nyTwinkle 2.4s ease-in-out infinite;
+}
+

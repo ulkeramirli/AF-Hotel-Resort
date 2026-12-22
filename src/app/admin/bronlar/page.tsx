@@ -3,8 +3,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Search, Calendar, User, Loader2, AlertCircle, Pencil, X, Check } from "lucide-react";
-import { getBookings, updateBooking, getRooms } from "@/services/api";
+import { Search, Calendar, User, Loader2, AlertCircle, Pencil, X, Check, Lock, Unlock } from "lucide-react";
+import { getBookings, updateBooking, getRooms, getSettings, updateSettings } from "@/services/api";
 import type { Booking, Room } from "@/types/api";
 
 export default function AdminBookingsPage() {
@@ -14,6 +14,8 @@ export default function AdminBookingsPage() {
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("Hamısı");
+  const [bookingEnabled, setBookingEnabled] = useState(true);
+  const [togglingBooking, setTogglingBooking] = useState(false);
 
   const loc = (obj: any) => {
     if (!obj) return "";
@@ -21,23 +23,41 @@ export default function AdminBookingsPage() {
     return obj.az || obj.en || obj.ru || "";
   };
 
-  // Edit Modal State
+  // modal redaktirovaniya
   const [editBookingId, setEditBookingId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState<Partial<Booking>>({});
 
   const loadData = async () => {
     try {
       setLoading(true);
-      const [bookingsData, roomsData] = await Promise.all([
+      const [bookingsData, roomsData, settingsData] = await Promise.all([
         getBookings(),
-        getRooms()
+        getRooms(),
+        getSettings(true).catch(() => null),
       ]);
       setBookings(bookingsData);
       setRooms(roomsData);
+      if (settingsData && typeof settingsData.bookingEnabled === "boolean") {
+        setBookingEnabled(settingsData.bookingEnabled);
+      }
     } catch (err: any) {
       setError(err.message || "Xəta baş verdi");
     } finally {
       setLoading(false);
+    }
+  };
+
+  // vkl/vikl bronirovaniya dlya kliyentov
+  const handleToggleBooking = async () => {
+    const nextState = !bookingEnabled;
+    try {
+      setTogglingBooking(true);
+      await updateSettings({ bookingEnabled: nextState });
+      setBookingEnabled(nextState);
+    } catch (err: any) {
+      alert(err.message || "Bron statusu dəyişdirilərkən xəta baş verdi");
+    } finally {
+      setTogglingBooking(false);
     }
   };
 
@@ -46,7 +66,7 @@ export default function AdminBookingsPage() {
   }, []);
 
   const handleStatusChange = async (id: string, newStatus: string) => {
-    // Optimistic update
+    // srazu obnovlyayem v spiske
     setBookings((prev) => prev.map((b) => (b._id === id ? { ...b, status: newStatus as "pending" | "confirmed" | "cancelled" } : b)));
     
     try {
@@ -129,6 +149,70 @@ export default function AdminBookingsPage() {
       <div>
         <h2 className="text-xl font-bold text-[#1e325c]">Rezervasiyalar</h2>
         <p className="text-xs text-stone-400 mt-1">Bütün bron müraciətləri və tənzimləmələri</p>
+      </div>
+
+      {/* kontrol otkritiya i zakritiya broni */}
+      <div
+        className={`rounded-2xl border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
+          bookingEnabled
+            ? "bg-emerald-50/70 border-emerald-200/80"
+            : "bg-rose-50/80 border-rose-200"
+        }`}
+      >
+        <div className="flex items-start sm:items-center gap-3.5">
+          <div
+            className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+              bookingEnabled
+                ? "bg-emerald-100 text-emerald-700"
+                : "bg-rose-100 text-rose-600"
+            }`}
+          >
+            {bookingEnabled ? <Unlock className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
+          </div>
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <h3 className="text-sm font-bold text-[#1e325c]">
+                {bookingEnabled ? "Onlayn Otaq Bronu Açıqdır" : "Onlayn Otaq Bronu Bağlıdır"}
+              </h3>
+              <span
+                className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                  bookingEnabled
+                    ? "bg-emerald-100 text-emerald-700"
+                    : "bg-rose-100 text-rose-700"
+                }`}
+              >
+                {bookingEnabled ? "Aktiv" : "Dayandırılıb"}
+              </span>
+            </div>
+            <p className="text-xs text-stone-600 mt-1">
+              {bookingEnabled
+                ? "Müştərilər sayt üzərindən otaq seçib rezervasiya edə bilərlər."
+                : "Müştərilər hazırda saytdan otaq bron edə bilməzlər. İstədiyiniz vaxt yenidən aça bilərsiniz."}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            disabled={togglingBooking}
+            onClick={handleToggleBooking}
+            className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white shadow-sm transition-all cursor-pointer disabled:opacity-60 ${
+              bookingEnabled
+                ? "bg-rose-600 hover:bg-rose-700"
+                : "bg-emerald-600 hover:bg-emerald-700"
+            }`}
+          >
+            {togglingBooking ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : bookingEnabled ? (
+              <Lock className="w-4 h-4" />
+            ) : (
+              <Unlock className="w-4 h-4" />
+            )}
+            <span>{bookingEnabled ? "Bronu Bağla" : "Bronu Aç"}</span>
+          </button>
+        </div>
       </div>
 
       <div className="relative w-full sm:w-72">

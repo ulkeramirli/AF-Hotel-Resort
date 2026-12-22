@@ -2,8 +2,8 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { Heart, Users, Maximize2, Loader2, BedDouble, ArrowRight, CalendarCheck, ChevronLeft, ChevronRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { Heart, Users, Maximize2, Loader2, BedDouble, ArrowRight, CalendarCheck, ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { getPublicRooms, getRoomTypes, getRoomSettings } from "@/services/api";
 import type { PublicRoom } from "@/services/api";
@@ -11,10 +11,12 @@ import type { RoomType, RoomSettings } from "@/types/api";
 import { toggleFavorite, isFavorite, syncFavorites } from "@/lib/favorites";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useCurrency } from "@/contexts/CurrencyContext";
+import { useSettings } from "@/contexts/SettingsContext";
 import CategoryTabs from "./CategoryTabs";
 import TiltCard from "./TiltCard";
 import MagneticButton from "./MagneticButton";
 import TextReveal from "./TextReveal";
+import SnowCap from "./SnowCap";
 import useEmblaCarousel from "embla-carousel-react";
 
 function RoomCarousel({ images, alt, priority = false }: { images: string[]; alt: string; priority?: boolean }) {
@@ -73,6 +75,7 @@ export const content = {
     empty: "Bu kateqoriyada otaq tapılmadı.",
     swipeHint: "Sürüşdürün →",
     book: "Rezervasiya",
+    bookingClosed: "Bron bağlıdır",
   },
   en: {
     tag: "ROOMS & COTTAGES",
@@ -88,6 +91,7 @@ export const content = {
     empty: "No rooms found in this category.",
     swipeHint: "Swipe →",
     book: "Book",
+    bookingClosed: "Booking closed",
   },
   ru: {
     tag: "НОМЕРА И КОТТЕДЖИ",
@@ -103,12 +107,13 @@ export const content = {
     empty: "В этой категории номеров нет.",
     swipeHint: "Листайте →",
     book: "Забронировать",
+    bookingClosed: "Бронь закрыта",
   },
 };
 
 type Category = string;
 
-// Single room card component
+// kartochka nomera
 export function RoomCard({
   room,
   l,
@@ -120,6 +125,7 @@ export function RoomCard({
   compact = false,
   currency,
   priority = false,
+  bookingEnabled = true,
 }: {
   room: PublicRoom;
   l: "az" | "en" | "ru";
@@ -131,6 +137,7 @@ export function RoomCard({
   compact?: boolean;
   currency: "AZN" | "USD" | "EUR";
   priority?: boolean;
+  bookingEnabled?: boolean;
 }) {
   return (
     <div className="h-full">
@@ -138,10 +145,10 @@ export function RoomCard({
         onClick={() => onDetails(room.id)}
         className="group bg-white rounded-2xl overflow-hidden border border-stone-200/60 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col h-full cursor-pointer"
       >
-      {/* Image */}
+      {/* foto */}
       <div className="relative aspect-video overflow-hidden bg-stone-100 border-b border-stone-100">
         <RoomCarousel images={room.images} alt={(room.title as any)?.[l] || ""} priority={priority} />
-        {/* Fav button */}
+        {/* izbrannoye */}
         <button
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); onFavorite(room.id); }}
           className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-transform cursor-pointer z-10"
@@ -153,7 +160,7 @@ export function RoomCard({
         </button>
       </div>
 
-      {/* Content */}
+      {/* opisaniye */}
       <div className="p-3.5 space-y-2.5 flex flex-col flex-1 justify-between">
         <div className="space-y-1.5 min-w-0 overflow-hidden">
           <h3 className="font-semibold text-stone-800 text-xl group-hover:text-stone-600 transition-colors">
@@ -175,7 +182,7 @@ export function RoomCard({
         </div>
 
 
-        {/* Bottom: price + buttons */}
+        {/* cena i knopki */}
         <div className="flex flex-col gap-2 pt-3 border-t border-stone-100 mt-auto">
           <div className="flex justify-between items-center">
             <div>
@@ -195,18 +202,34 @@ export function RoomCard({
             </Link>
           </div>
           
-          <button
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onBook(room.id);
-            }}
-            className="w-full flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-white text-xs font-medium rounded-xl shadow-sm transition-colors cursor-pointer relative z-10"
-            style={{ background: "linear-gradient(135deg, #ff8c00, #ff5f00)" }}
-          >
-            <CalendarCheck className="w-3.5 h-3.5" />
-            <span>{c.book as string}</span>
-          </button>
+          {bookingEnabled ? (
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onBook(room.id);
+              }}
+              className="w-full flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-white text-xs font-medium rounded-xl shadow-sm transition-colors cursor-pointer relative z-10"
+              style={{ background: "linear-gradient(135deg, #ff8c00, #ff5f00)" }}
+            >
+              <SnowCap compact />
+              <CalendarCheck className="w-3.5 h-3.5" />
+              <span>{c.book as string}</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+              }}
+              className="w-full flex items-center justify-center gap-1.5 px-3.5 py-2.5 bg-stone-100 text-stone-400 border border-stone-200/80 text-xs font-medium rounded-xl cursor-not-allowed relative z-10"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span>{c.bookingClosed as string}</span>
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -217,6 +240,8 @@ export function RoomCard({
 export default function Rooms({ className }: { className?: string }) {
   const { language } = useLanguage();
   const { currency } = useCurrency();
+  const { settings: siteSettings } = useSettings();
+  const bookingEnabled = siteSettings?.bookingEnabled !== false;
   const router = useRouter();
   const l = (language as "az" | "en" | "ru") || "az";
   const c = content[l];
@@ -239,7 +264,7 @@ export default function Rooms({ className }: { className?: string }) {
     containScroll: "trimSnaps",
     dragFree: true,
     breakpoints: {
-      '(min-width: 768px)': { active: false }, // disable on md and up
+      '(min-width: 768px)': { active: false }, // na pk karusel ne nujna
     }
   });
 
@@ -303,7 +328,6 @@ export default function Rooms({ className }: { className?: string }) {
   }, [rooms, buildFavSet]);
 
   const handleFavorite = useCallback((id: string) => {
-    // Optimistic update — flip state immediately for instant UI feedback
     setFavorites(prev => {
       const next = new Set(prev);
       if (next.has(id)) {
@@ -313,7 +337,6 @@ export default function Rooms({ className }: { className?: string }) {
       }
       return next;
     });
-    // Persist to localStorage and notify other listeners
     toggleFavorite(id);
   }, []);
 
@@ -322,7 +345,6 @@ export default function Rooms({ className }: { className?: string }) {
     if ((r.category as any)?._id === category) return true;
     if ((r.category as any)?.id === category) return true;
     
-    // Fallback: If DB stored the name instead of the ID
     const selectedType = types.find(t => t._id === category);
     if (selectedType) {
       if (r.category === (selectedType.name as any)) return true;
@@ -345,16 +367,16 @@ export default function Rooms({ className }: { className?: string }) {
 
 
   return (
-    <section id="rooms" className={className || "py-20 md:py-32 scroll-mt-20 bg-transparent text-stone-800 antialiased selection:bg-stone-100"}>
+    <section id="rooms" className={className || "py-20 md:py-32 scroll-mt-20 bg-transparent text-stone-800 antialiased selection:bg-stone-100 overflow-hidden"}>
       <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
 
-        {/* Header & Tabs Container */}
+        {/* zaqolovok i tabi */}
         <div className="flex flex-col items-center justify-center mb-11 gap-10 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ ease: 'easeOut', duration: 0.45 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.6 }}
             className="space-y-4 flex flex-col items-center max-w-3xl"
           >
             <div className="flex items-center justify-center gap-4">
@@ -394,10 +416,10 @@ export default function Rooms({ className }: { className?: string }) {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ ease: 'easeOut', duration: 0.45, delay: 0.15 }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.55, delay: 0.1 }}
             className="flex justify-center w-full mt-8 md:mt-10"
           >
             <CategoryTabs
@@ -409,7 +431,7 @@ export default function Rooms({ className }: { className?: string }) {
           </motion.div>
         </div>
 
-        {/* Content */}
+        {/* spisok nomerov */}
         {loading ? (
           <div className="flex justify-center py-20">
             <Loader2 className="w-6 h-6 animate-spin text-stone-400" />
@@ -426,7 +448,7 @@ export default function Rooms({ className }: { className?: string }) {
         ) : (
           <>
             <div className="relative w-full">
-              {/* Mobile arrow buttons */}
+              {/* strelki na telefone */}
               <button
                 onClick={scrollRoomsPrev}
                 disabled={!prevBtnEnabled}
@@ -451,19 +473,21 @@ export default function Rooms({ className }: { className?: string }) {
               </button>
 
               <div className="overflow-hidden md:overflow-visible -mx-4 px-4 md:mx-0 md:px-0" ref={emblaRef}>
-                <motion.div
-                  layout
-                  className="flex md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5 lg:gap-6 cursor-grab active:cursor-grabbing md:cursor-auto"
-                >
-                  <AnimatePresence mode="popLayout">
-                    {filtered.map((room, index) => (
+                <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5 lg:gap-6 cursor-grab active:cursor-grabbing md:cursor-auto">
+                  {filtered.map((room, index) => {
+                    const col = index % 4;
+                    const fanX = col === 0 ? -36 : col === 1 ? -14 : col === 2 ? 14 : 36;
+                    const fanRotate = col === 0 ? -2.5 : col === 1 ? -1 : col === 2 ? 1 : 2.5;
+                    return (
                       <motion.div
-                        layout
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: "-50px" }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{ ease: "easeOut" as const, duration: 0.45 }}
+                        initial={{ opacity: 0, x: fanX, y: 20, rotate: fanRotate }}
+                        whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
+                        viewport={{ once: true, amount: "some" }}
+                        transition={{
+                          duration: 0.6,
+                          ease: [0.22, 1, 0.36, 1],
+                          delay: Math.min(col * 0.06, 0.2),
+                        }}
                         key={room.id}
                         className="w-[75vw] sm:w-[320px] md:w-full shrink-0 h-full"
                       >
@@ -477,11 +501,12 @@ export default function Rooms({ className }: { className?: string }) {
                           onDetails={(id) => router.push(`/rooms/${id}`)}
                           currency={currency}
                           priority={index < 3}
+                          bookingEnabled={bookingEnabled}
                         />
                       </motion.div>
-                    ))}
-                  </AnimatePresence>
-                </motion.div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </>
