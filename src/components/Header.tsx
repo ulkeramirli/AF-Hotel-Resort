@@ -235,7 +235,7 @@ export default function Header() {
         }`}
       >
         <div
-          className={`relative pointer-events-auto w-full max-w-316 mx-auto rounded-[20px] lg:rounded-3xl transition-all duration-300 pl-2.5 pr-2 sm:pl-5 sm:pr-3.5 lg:pl-5 lg:pr-4 h-16 sm:h-18 lg:h-19.5 flex items-center justify-between gap-1.5 sm:gap-2 xl:gap-3 ${
+          className={`relative pointer-events-auto w-full max-w-316 mx-auto rounded-[20px] lg:rounded-3xl transition-all duration-300 pl-2.5 pr-2 sm:pl-5 sm:pr-3.5 lg:pl-5 lg:pr-4 h-17 sm:h-19 lg:h-21 flex items-center justify-between gap-1.5 sm:gap-2 xl:gap-3 ${
             scrolled
               ? "bg-white/95 backdrop-blur-xl ring-1 ring-[#1e325c]/10 shadow-[0_14px_40px_-8px_rgba(30,50,92,0.16),0_2px_8px_-2px_rgba(30,50,92,0.06)]"
               : "bg-white/95 backdrop-blur-md ring-1 ring-[#1e325c]/8 shadow-[0_10px_34px_-6px_rgba(30,50,92,0.11),0_2px_6px_-2px_rgba(30,50,92,0.04)]"
@@ -252,10 +252,10 @@ export default function Header() {
             <Image
               src="/loqo-af.png"
               alt="AF Hotel & Resort"
-              width={182}
-              height={130}
+              width={210}
+              height={150}
               priority
-              className="h-11 min-[380px]:h-13 sm:h-14.5 lg:h-16 w-auto object-contain"
+              className="h-13 min-[380px]:h-14.5 sm:h-16 lg:h-19 w-auto object-contain"
             />
           </Link>
 
@@ -625,7 +625,7 @@ export default function Header() {
               }}
               transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
               style={{ transformOrigin: "top right" }}
-              className="fixed inset-x-3 sm:inset-x-5 top-21.5 sm:top-24 max-h-[calc(100vh-104px)] overflow-y-auto bg-white/98 backdrop-blur-xl rounded-3xl ring-1 ring-[#1e325c]/10 shadow-[0_24px_60px_rgba(30,50,92,0.22)] z-40 lg:hidden flex flex-col justify-between p-5 gap-5 will-change-transform"
+              className="fixed inset-x-3 sm:inset-x-5 top-22.5 sm:top-25 max-h-[calc(100vh-108px)] overflow-y-auto bg-white/98 backdrop-blur-xl rounded-3xl ring-1 ring-[#1e325c]/10 shadow-[0_24px_60px_rgba(30,50,92,0.22)] z-40 lg:hidden flex flex-col justify-between p-5 gap-5 will-change-transform"
             >
               <nav className="flex flex-col divide-y divide-slate-100">
                 {mobileNavLinks.map((item, idx) => {

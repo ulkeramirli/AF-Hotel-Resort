@@ -19,7 +19,7 @@ export default function Modal({ children }: { children: React.ReactNode }) {
         if (onDismiss) onDismiss();
       }
     },
-    [onDismiss, overlay, wrapper]
+    [onDismiss]
   );
 
   const onKeyDown = useCallback(
@@ -44,21 +44,24 @@ export default function Modal({ children }: { children: React.ReactNode }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-[100] mx-auto bg-stone-900/60 backdrop-blur-sm p-4 sm:p-10"
+      className="fixed inset-0 z-100 mx-auto bg-[#fcfbf7] md:bg-stone-900/60 md:backdrop-blur-sm md:p-6 lg:p-10"
       onClick={onClick}
     >
+      {/* na telefone na ves ekran, na pk modal */}
       <motion.div
         ref={wrapper}
-        initial={{ opacity: 0, y: 24, scale: 0.96 }}
+        initial={{ opacity: 0, y: 20, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-5xl h-[90vh] md:h-auto md:max-h-[85vh] bg-[#fcfbf7] rounded-3xl shadow-2xl overflow-y-auto"
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="w-full h-dvh md:h-auto md:max-h-[88vh] md:max-w-5xl md:absolute md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 bg-[#fcfbf7] md:rounded-3xl md:shadow-2xl overflow-y-auto"
       >
         <button
+          type="button"
           onClick={onDismiss}
-          className="absolute top-4 right-4 z-50 p-2 bg-white/90 hover:bg-white text-stone-600 rounded-full shadow-sm backdrop-blur-md transition-colors cursor-pointer"
+          aria-label="Close"
+          className="hidden md:flex items-center justify-center absolute top-6 right-6 z-50 w-10 h-10 bg-white/95 hover:bg-white text-[#1e325c] border border-stone-200/80 rounded-full shadow-xs transition-colors cursor-pointer"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
         {children}
       </motion.div>

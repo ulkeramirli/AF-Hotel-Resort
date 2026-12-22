@@ -138,8 +138,10 @@ type LanguageKey = keyof typeof content;
 
 export default function RoomDetailPageClient({
   params,
+  inModal = false,
 }: {
   params: Promise<{ id: string }>;
+  inModal?: boolean;
 }) {
   const { id } = use(params);
   const { language } = useLanguage();
@@ -218,6 +220,10 @@ export default function RoomDetailPageClient({
   };
 
   const handleBack = () => {
+    if (inModal) {
+      router.back();
+      return;
+    }
     if (
       typeof window !== "undefined" &&
       document.referrer &&
@@ -246,7 +252,7 @@ export default function RoomDetailPageClient({
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col justify-center items-center gap-3 bg-[#fcfbf7]">
+      <div className={`${inModal ? "min-h-[60vh]" : "min-h-screen"} flex flex-col justify-center items-center gap-3 bg-[#fcfbf7]`}>
         <Loader2 className="w-7 h-7 animate-spin text-[#00b5d5]" />
       </div>
     );
@@ -254,7 +260,7 @@ export default function RoomDetailPageClient({
 
   if (!room) {
     return (
-      <div className="min-h-screen flex flex-col justify-center items-center gap-4 text-stone-400 bg-[#fcfbf7] px-6 text-center">
+      <div className={`${inModal ? "min-h-[60vh]" : "min-h-screen"} flex flex-col justify-center items-center gap-4 text-stone-400 bg-[#fcfbf7] px-6 text-center`}>
         <p className="text-base font-semibold text-[#1e325c]">{c.notFound}</p>
         <button
           onClick={handleBack}
@@ -311,7 +317,13 @@ export default function RoomDetailPageClient({
       : [c.checkOutTime, c.checkOutLate];
 
   return (
-    <div className="min-h-screen bg-[#fcfbf7] text-stone-800 antialiased font-sans selection:bg-[#00b5d5]/15 pb-28 lg:pb-24 pt-32 sm:pt-36 lg:pt-40 relative overflow-x-hidden">
+    <div
+      className={`${
+        inModal
+          ? "min-h-dvh md:min-h-0 pt-5 pb-12 md:pt-7 md:pb-10"
+          : "min-h-screen pb-28 lg:pb-24 pt-32 sm:pt-36 lg:pt-40"
+      } bg-[#fcfbf7] text-stone-800 antialiased font-sans selection:bg-[#00b5d5]/15 relative overflow-x-hidden`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -341,31 +353,31 @@ export default function RoomDetailPageClient({
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-linear-to-b from-[#00b5d5]/6 to-transparent blur-3xl -z-0"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-195 h-105 rounded-full bg-linear-to-b from-[#00b5d5]/6 to-transparent blur-3xl z-0"
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-5 sm:space-y-7 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: easeOut }}
-          className="flex items-center justify-between gap-3"
+          className="flex items-center justify-between gap-2.5"
         >
           <motion.button
             whileHover={{ x: -2 }}
             whileTap={{ scale: 0.95 }}
             onClick={handleBack}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/95 backdrop-blur-md border border-stone-200/80 shadow-xs rounded-full text-xs sm:text-sm font-semibold text-[#1e325c] hover:border-[#00b5d5]/50 hover:shadow-sm transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 h-10 px-4 bg-white/95 backdrop-blur-md border border-stone-200/80 shadow-xs rounded-full text-xs sm:text-sm font-semibold text-[#1e325c] hover:border-[#00b5d5]/50 hover:shadow-sm transition-all cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4 text-[#00b5d5]" />
             <span>{c.back}</span>
           </motion.button>
 
-          <div className="flex items-center gap-2">
+          <div className={`flex items-center gap-2 ${inModal ? "md:pr-12" : ""}`}>
             <motion.button
               whileTap={{ scale: 0.92 }}
               onClick={handleShare}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-white/95 backdrop-blur-md border border-stone-200/80 shadow-xs rounded-full text-xs font-semibold text-[#1e325c] hover:border-[#00b5d5]/50 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-10 px-3.5 bg-white/95 backdrop-blur-md border border-stone-200/80 shadow-xs rounded-full text-xs font-semibold text-[#1e325c] hover:border-[#00b5d5]/50 transition-all cursor-pointer"
             >
               {copied ? (
                 <>
@@ -375,7 +387,7 @@ export default function RoomDetailPageClient({
               ) : (
                 <>
                   <Share2 className="w-3.5 h-3.5 text-[#00b5d5]" />
-                  <span className="hidden sm:inline">{c.share}</span>
+                  <span>{c.share}</span>
                 </>
               )}
             </motion.button>
@@ -414,7 +426,7 @@ export default function RoomDetailPageClient({
         >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5">
             {images.length > 1 && (
-              <div className="hidden md:flex flex-col gap-3 md:col-span-3 md:h-[460px] overflow-y-auto pr-1 gallery-scrollbar">
+              <div className="hidden md:flex flex-col gap-3 md:col-span-3 md:h-115 overflow-y-auto pr-1 gallery-scrollbar">
                 {images.map((img, i) => {
                   const isActive = activeImg === i;
                   return (
@@ -426,7 +438,7 @@ export default function RoomDetailPageClient({
                         setImgDir(i > activeImg ? 1 : -1);
                         setActiveImg(i);
                       }}
-                      className={`relative shrink-0 aspect-[4/3] rounded-2xl overflow-hidden transition-all cursor-pointer ${
+                      className={`relative shrink-0 aspect-4/3 rounded-2xl overflow-hidden transition-all cursor-pointer ${
                         isActive
                           ? "ring-2 ring-[#00b5d5] ring-offset-2 ring-offset-[#fcfbf7] shadow-md"
                           : "opacity-65 hover:opacity-100"
@@ -448,7 +460,7 @@ export default function RoomDetailPageClient({
             <div
               className={`${
                 images.length > 1 ? "md:col-span-9" : "md:col-span-12"
-              } relative rounded-[26px] overflow-hidden bg-stone-200 shadow-[0_18px_50px_rgba(30,50,92,0.12)] border border-white h-[280px] sm:h-[380px] md:h-[460px] group`}
+              } relative rounded-[22px] md:rounded-[26px] overflow-hidden bg-stone-200 shadow-[0_18px_50px_rgba(30,50,92,0.12)] border border-white aspect-4/3 md:aspect-auto md:h-115 group`}
             >
               <div className="w-full h-full relative">
                 <AnimatePresence initial={false} custom={imgDir} mode="popLayout">
@@ -534,7 +546,7 @@ export default function RoomDetailPageClient({
           </div>
 
           {images.length > 1 && (
-            <div className="flex md:hidden gap-2.5 overflow-x-auto pb-1 no-scrollbar snap-x">
+            <div className="flex md:hidden gap-2.5 overflow-x-auto py-1 px-0.5 no-scrollbar snap-x">
               {images.map((img, i) => (
                 <motion.button
                   key={i}
@@ -569,7 +581,7 @@ export default function RoomDetailPageClient({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.7, ease: easeOut }}
-              className="bg-white rounded-[24px] p-5 sm:p-7 border border-stone-200/60 shadow-[0_10px_34px_rgba(30,50,92,0.06)] space-y-5"
+              className="bg-white rounded-3xl p-5 sm:p-7 border border-stone-200/60 shadow-[0_10px_34px_rgba(30,50,92,0.06)] space-y-5"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="space-y-2">
@@ -590,7 +602,7 @@ export default function RoomDetailPageClient({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
                 {specs.map((sp, idx) => {
                   const Icon = sp.icon;
                   return (
@@ -606,15 +618,15 @@ export default function RoomDetailPageClient({
                         delay: idx * 0.06,
                       }}
                       whileHover={{ y: -3 }}
-                      className="flex flex-col items-center text-center gap-1.5 p-3.5 rounded-2xl bg-[#f9fafb] border border-stone-100 hover:border-[#00b5d5]/30 transition-colors"
+                      className="h-full flex flex-col items-center justify-center text-center gap-1.5 p-3 sm:p-3.5 rounded-2xl bg-[#f9fafb] border border-stone-100 hover:border-[#00b5d5]/30 transition-colors min-w-0"
                     >
-                      <div className={`w-9 h-9 rounded-xl ${sp.bg} flex items-center justify-center`}>
+                      <div className={`w-9 h-9 rounded-xl ${sp.bg} flex items-center justify-center shrink-0`}>
                         <Icon className={`w-4 h-4 ${sp.color}`} />
                       </div>
                       <span className="text-[10px] uppercase tracking-wider font-semibold text-stone-400">
                         {sp.label}
                       </span>
-                      <span className="text-xs sm:text-[13px] font-bold text-[#1e325c]">
+                      <span className="text-xs sm:text-[13px] font-bold text-[#1e325c] leading-snug wrap-break-word w-full">
                         {sp.value}
                       </span>
                     </motion.div>
@@ -626,19 +638,19 @@ export default function RoomDetailPageClient({
                 ref={priceCardRef}
                 className="lg:hidden pt-4 border-t border-stone-100 space-y-4"
               >
-                <div className="flex items-end justify-between">
-                  <div>
+                <div className="flex items-end justify-between flex-wrap gap-2">
+                  <div className="min-w-0">
                     <span className="text-[10px] text-stone-400 uppercase font-bold tracking-widest block mb-0.5">
                       {c.pricePerNight}
                     </span>
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-3xl font-extrabold text-[#1e325c] tracking-tight">
+                      <span className="text-2xl sm:text-3xl font-extrabold text-[#1e325c] tracking-tight">
                         {priceDisplay}
                       </span>
                       <span className="text-xs text-stone-400 font-medium">/ {c.night}</span>
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-full">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-full shrink-0">
                     <ShieldCheck className="w-3 h-3" />
                     {c.bestRateShort}
                   </span>
@@ -674,17 +686,17 @@ export default function RoomDetailPageClient({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.75, ease: easeOut }}
-              className="bg-white rounded-[24px] p-5 sm:p-7 border border-stone-200/60 shadow-[0_6px_24px_rgba(30,50,92,0.04)] space-y-4"
+              className="bg-white rounded-3xl p-5 sm:p-7 border border-stone-200/60 shadow-[0_6px_24px_rgba(30,50,92,0.04)] space-y-4"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-[2px] rounded-full bg-[#00b5d5]" />
+                <div className="w-8 h-0.5 rounded-full bg-[#00b5d5]" />
                 <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#00b5d5]">
                   {c.overview}
                 </h2>
               </div>
 
               <div
-                className="text-[14px] sm:text-[15px] text-stone-600 leading-relaxed font-normal max-w-none break-words [&_*]:!break-normal [&_p]:mb-3 [&_p:last-child]:mb-0"
+                className="text-sm sm:text-[15px] text-stone-600 leading-relaxed font-normal max-w-none wrap-break-word [&_p]:mb-3 [&_p:last-child]:mb-0 [&_img]:max-w-full"
                 dangerouslySetInnerHTML={{ __html: cleanRoomDesc }}
               />
             </motion.div>
@@ -696,11 +708,11 @@ export default function RoomDetailPageClient({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.75, ease: easeOut }}
-                className="bg-white rounded-[24px] p-5 sm:p-7 border border-stone-200/60 shadow-[0_6px_24px_rgba(30,50,92,0.04)] space-y-5"
+                className="bg-white rounded-3xl p-5 sm:p-7 border border-stone-200/60 shadow-[0_6px_24px_rgba(30,50,92,0.04)] space-y-5"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-[2px] rounded-full bg-[#00b5d5]" />
+                    <div className="w-8 h-0.5 rounded-full bg-[#00b5d5]" />
                     <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#00b5d5]">
                       {c.amenities}
                     </h2>
@@ -710,7 +722,7 @@ export default function RoomDetailPageClient({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
                   {roomIncludes.map((item, idx) => (
                     <motion.div
                       key={item}
@@ -724,12 +736,12 @@ export default function RoomDetailPageClient({
                         delay: Math.min(idx * 0.045, 0.35),
                       }}
                       whileHover={{ y: -2 }}
-                      className="flex items-center gap-2.5 rounded-2xl p-3 bg-[#f9fafb] border border-stone-100 hover:border-[#00b5d5]/35 hover:bg-white hover:shadow-xs transition-all"
+                      className="h-full flex items-center gap-2 sm:gap-2.5 rounded-2xl p-2.5 sm:p-3 bg-[#f9fafb] border border-stone-100 hover:border-[#00b5d5]/35 hover:bg-white hover:shadow-xs transition-all min-w-0"
                     >
                       <div className="w-6 h-6 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center shrink-0">
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
                       </div>
-                      <span className="text-xs font-medium text-[#1e325c] leading-snug break-words min-w-0">
+                      <span className="text-[11.5px] sm:text-xs font-medium text-[#1e325c] leading-snug wrap-break-word min-w-0">
                         {item}
                       </span>
                     </motion.div>
@@ -747,13 +759,13 @@ export default function RoomDetailPageClient({
               className="space-y-4"
             >
               <div className="flex items-center gap-3 px-1">
-                <div className="w-8 h-[2px] rounded-full bg-[#ff6c02]" />
+                <div className="w-8 h-0.5 rounded-full bg-[#ff6c02]" />
                 <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#1e325c]">
                   {c.rules}
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 <motion.div
                   initial={{ opacity: 0, x: -24 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -884,20 +896,20 @@ export default function RoomDetailPageClient({
 
       {/* nijnyaya panel na telefone */}
       <AnimatePresence>
-        {showStickyBar && (
+        {!inModal && showStickyBar && (
           <motion.div
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 24 }}
-            className="fixed bottom-3 inset-x-3 z-40 lg:hidden bg-white/95 backdrop-blur-xl border border-stone-200/80 shadow-[0_16px_40px_rgba(30,50,92,0.20)] rounded-2xl px-4 py-3 flex items-center justify-between gap-3"
+            className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 z-40 lg:hidden bg-white/95 backdrop-blur-xl border border-stone-200/80 shadow-[0_16px_40px_rgba(30,50,92,0.20)] rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5"
           >
-            <div>
-              <span className="text-[9px] font-bold uppercase tracking-wider text-stone-400 block">
+            <div className="min-w-0">
+              <span className="text-[9px] font-bold uppercase tracking-wider text-stone-400 block truncate">
                 {c.pricePerNight}
               </span>
               <div className="flex items-baseline gap-1">
-                <span className="text-xl font-extrabold text-[#1e325c]">{priceDisplay}</span>
+                <span className="text-lg sm:text-xl font-extrabold text-[#1e325c]">{priceDisplay}</span>
                 <span className="text-[11px] text-stone-400">/ {c.night}</span>
               </div>
             </div>
@@ -905,7 +917,7 @@ export default function RoomDetailPageClient({
               <motion.button
                 whileTap={{ scale: 0.95 }}
                 onClick={handleBookingRedirect}
-                className="inline-flex items-center justify-center gap-1.5 bg-linear-to-r from-[#ff6c02] to-[#e55f00] text-white text-[11px] font-bold uppercase tracking-wider px-5 py-3 rounded-xl shadow-md shadow-[#ff6c02]/30 cursor-pointer shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 bg-linear-to-r from-[#ff6c02] to-[#e55f00] text-white text-[11px] font-bold uppercase tracking-wider px-4 sm:px-5 py-3 rounded-xl shadow-md shadow-[#ff6c02]/30 cursor-pointer shrink-0"
               >
                 <CalendarCheck className="w-3.5 h-3.5" />
                 <span>{c.book}</span>
@@ -914,9 +926,9 @@ export default function RoomDetailPageClient({
               <button
                 type="button"
                 disabled
-                className="inline-flex items-center justify-center gap-1.5 bg-stone-100 text-stone-400 border border-stone-200 text-[11px] font-bold uppercase tracking-wider px-4 py-3 rounded-xl cursor-not-allowed shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 bg-stone-100 text-stone-400 border border-stone-200 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider px-3.5 py-3 rounded-xl cursor-not-allowed shrink-0"
               >
-                <Lock className="w-3.5 h-3.5" />
+                <Lock className="w-3.5 h-3.5 shrink-0" />
                 <span>{c.bookingClosed}</span>
               </button>
             )}
@@ -933,7 +945,7 @@ export default function RoomDetailPageClient({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={() => setLightboxOpen(false)}
-            className="fixed inset-0 z-[120] bg-black/92 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-120 bg-black/92 backdrop-blur-md flex items-center justify-center p-4"
           >
             <button
               onClick={() => setLightboxOpen(false)}
@@ -945,7 +957,7 @@ export default function RoomDetailPageClient({
 
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl aspect-[4/3] sm:aspect-[16/10] rounded-2xl overflow-hidden"
+              className="relative w-full max-w-5xl aspect-4/3 sm:aspect-16/10 rounded-2xl overflow-hidden"
             >
               <AnimatePresence initial={false} custom={imgDir} mode="popLayout">
                 <motion.div

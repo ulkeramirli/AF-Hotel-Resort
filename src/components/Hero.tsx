@@ -60,7 +60,7 @@ export default function Hero() {
   ];
 
   return (
-    <section className="relative min-h-[95vh] lg:min-h-screen pt-36 sm:pt-40 lg:pt-32 pb-20 lg:pb-24 flex items-center bg-stone-50 overflow-hidden select-none">
+    <section className="relative min-h-[95vh] lg:min-h-screen pt-40 sm:pt-44 lg:pt-44 pb-20 lg:pb-24 flex items-center bg-stone-50 overflow-hidden select-none">
       {/* fon */}
       <motion.div
         initial={{ opacity: 0, scale: 1.06 }}
