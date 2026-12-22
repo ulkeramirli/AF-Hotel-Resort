@@ -49,7 +49,7 @@ export default function TextReveal({
         return (
           <span
             key={index}
-            className="inline-block overflow-hidden align-top pb-[0.12em] -mb-[0.04em]"
+            className="inline-block overflow-hidden align-top pb-[0.12em] mb-[-0.04em]"
             style={{ paddingRight: '0.26em' }}
           >
             <motion.span
