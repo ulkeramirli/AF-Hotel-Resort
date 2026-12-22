@@ -76,12 +76,12 @@ export default function Hero() {
           sizes="100vw"
           className="object-cover object-[25%_center] md:object-center w-full h-full"
         />
-        <div className="absolute inset-0 bg-black/40 md:bg-black/30 lg:bg-none" />
+        <div className="absolute inset-0 bg-linear-to-b from-[#0f1d38]/55 via-[#0f1d38]/35 to-[#0f1d38]/45 lg:hidden" />
         <div
           className="absolute inset-0 hidden lg:block"
           style={{
             background:
-              'linear-gradient(105deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.70) 40%, rgba(0,0,0,0.05) 100%)',
+              'linear-gradient(105deg, rgba(15,29,56,0.74) 0%, rgba(18,36,68,0.46) 48%, rgba(15,29,56,0.12) 100%)',
           }}
         />
       </motion.div>
@@ -95,10 +95,10 @@ export default function Hero() {
                 initial={{ opacity: 0, x: -24 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, ease: easeOut }}
-                className="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-sm lg:bg-[#00b5d5]/10 border border-white/30 lg:border-[#00b5d5]/20 px-4 py-1.5 rounded-full"
+                className="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-md border border-white/30 px-4 py-1.5 rounded-full"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[#ff6c02] animate-pulse shrink-0" />
-                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white lg:text-[#00b5d5]">
+                <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white">
                   {t.hero.line1}
                 </span>
               </motion.div>
@@ -119,7 +119,7 @@ export default function Hero() {
 
             <div>
               <h1
-                className="text-[2rem] min-[390px]:text-4xl sm:text-5xl lg:text-[3.2rem] xl:text-6xl font-serif font-medium leading-[1.12] tracking-wide text-[#1e325c] wrap-break-word whitespace-normal filter-[drop-shadow(0_0_15px_rgba(255,255,255,0.8))_drop-shadow(0_0_30px_rgba(255,255,255,0.8))] lg:filter-none"
+                className="text-[2rem] min-[390px]:text-4xl sm:text-5xl lg:text-[3.35rem] xl:text-6xl font-serif font-bold leading-[1.14] tracking-wide text-white wrap-break-word whitespace-normal [text-shadow:0_4px_22px_rgba(12,24,48,0.58),0_1px_4px_rgba(12,24,48,0.45)]"
                 style={{ fontFamily: 'var(--font-cormorant), serif' }}
               >
                 <TextReveal key={t.hero.line2} text={t.hero.line2} delay={0.1} centerMobile />
@@ -130,7 +130,7 @@ export default function Hero() {
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.65, delay: 0.25, ease: easeOut }}
-              className="text-xs font-light uppercase tracking-[0.15em] text-white/90 lg:text-stone-500 [text-shadow:0_2px_8px_rgba(0,0,0,0.6)] lg:text-shadow-none"
+              className="text-xs font-medium uppercase tracking-[0.16em] text-white/90 [text-shadow:0_2px_10px_rgba(0,0,0,0.55)]"
             >
               {t.hero.sub}
             </motion.p>

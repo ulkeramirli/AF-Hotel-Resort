@@ -54,7 +54,7 @@ export const ru: TranslationSchema = {
     f1: "Номера с видом на море",
     f2: "Крупнейший Аквапарк",
     f3: "Рестораны и бары",
-    f4: "AF Park · Скоро",
+    f4: "AF Парк",
     btnRooms: "Выбрать номер",
     statRooms: "Номеров",
     statAqua: "Аква-зон",

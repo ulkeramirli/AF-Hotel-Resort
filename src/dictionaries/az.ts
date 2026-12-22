@@ -54,7 +54,7 @@ export const az: TranslationSchema = {
     f1: "Dəniz mənzərəli otaqlar",
     f2: " Möhtəşəm AquaPark",
     f3: "Restoranlar və barlar",
-    f4: "AF Park · Tezliklə",
+    f4: "AF Park",
     btnRooms: "Otaqlara Bax",
     statRooms: "Otaq",
     statAqua: "Aqua Zonası",

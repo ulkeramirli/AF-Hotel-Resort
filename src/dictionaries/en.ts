@@ -54,7 +54,7 @@ export const en: TranslationSchema = {
     f1: "Rooms with sea views",
     f2: "Largest Aqua Resort",
     f3: "Restaurants & bars",
-    f4: "AF Park · Coming Soon",
+    f4: "AF Park ",
     btnRooms: "View Accommodations",
     statRooms: "Rooms",
     statAqua: "Aqua Zones",
