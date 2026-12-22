@@ -51,7 +51,7 @@ export default function Footer() {
           <ScrollReveal type="fadeUp" delay={0.05} className="lg:col-span-4 space-y-5">
             <div className="relative flex items-center transform transition-transform hover:scale-105 duration-500 origin-left w-fit">
               <Image
-                src="/loqo-af.png"
+                src="/af-logo.png"
                 alt="AF Hotel & Resort"
                 width={182}
                 height={130}

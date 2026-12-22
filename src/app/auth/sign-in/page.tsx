@@ -199,7 +199,7 @@ function SignInContent() {
         {/* ИЗМЕНЕНО: ПОДНЯТО МАКСИМАЛЬНО ВЫШЕ В УГОЛ (top-4 left-4) */}
         <div className="absolute top-4 left-4 z-20 flex flex-col items-start">
           <div className="w-32 h-32 relative">
-            <Image src="/loqo-af.png" alt="AF Hotel" fill className="object-contain brightness-0 invert" />
+            <Image src="/af-logo.png" alt="AF Hotel" fill className="object-contain brightness-0 invert" />
           </div>
           <span className="text-[10px] font-medium text-white/80 tracking-wider italic uppercase text-left -mt-2">
             AF Hotel & Aqua Park Resort
@@ -265,7 +265,7 @@ function SignInContent() {
           {/* Мобильный блок логотипа */}
           <div className="lg:hidden flex flex-col items-center mb-10 -mt-10">
             <div className="w-40 h-28 relative">
-              <Image src="/loqo-af.png" alt="AF Hotel" fill className="object-contain" priority />
+              <Image src="/af-logo.png" alt="AF Hotel" fill className="object-contain" priority />
             </div>
             <span className="text-[11px] font-medium text-stone-400 tracking-wider italic text-center opacity-90">
               AF Hotel & Aqua Park Resort

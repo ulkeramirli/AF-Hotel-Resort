@@ -151,7 +151,7 @@ export default function AdminLayout({
       <div className="h-screen w-screen flex flex-col items-center justify-center bg-[#0b1329] text-white">
         <div className="w-16 h-16 relative animate-pulse mb-3 bg-white p-2 rounded-2xl shadow-lg border border-white/20">
           <Image
-            src="/loqo-af.png"
+            src="/af-logo.png"
             alt="AF Hotel"
             fill
             className="object-contain p-1"
@@ -219,7 +219,7 @@ export default function AdminLayout({
           <Link href="/admin" className="flex items-center gap-3">
             <div className="w-10 h-10 relative shrink-0 bg-white p-1 rounded-xl shadow-md border border-white/20">
               <Image
-                src="/loqo-af.png"
+                src="/af-logo.png"
                 alt="AF Hotel"
                 fill
                 className="object-contain p-0.5"
@@ -304,7 +304,7 @@ export default function AdminLayout({
           <Link href="/admin" className="flex items-center gap-2.5">
             <div className="w-9 h-9 relative shrink-0 bg-white p-1 rounded-xl shadow-md border border-white/20">
               <Image
-                src="/loqo-af.png"
+                src="/af-logo.png"
                 alt="AF Hotel"
                 fill
                 className="object-contain p-0.5"

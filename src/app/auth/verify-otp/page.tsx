@@ -193,7 +193,7 @@ function VerifyOTPContent() {
         <div className="absolute inset-0 bg-[#00406a]/80" />
         <div className="absolute top-4 left-4 z-20 flex flex-col items-start">
           <div className="w-32 h-32 relative">
-            <Image src="/loqo-af.png" alt="AF Hotel" fill className="object-contain brightness-0 invert" />
+            <Image src="/af-logo.png" alt="AF Hotel" fill className="object-contain brightness-0 invert" />
           </div>
           <span className="text-[10px] font-medium text-white/80 tracking-wider italic uppercase -mt-2">
             AF Hotel &amp; Aqua Park Resort
@@ -213,7 +213,7 @@ function VerifyOTPContent() {
         <div className="max-w-sm w-full mx-auto space-y-7">
           <div className="lg:hidden flex flex-col items-center mb-8">
             <div className="w-32 h-32 relative">
-              <Image src="/loqo-af.png" alt="AF Hotel" fill className="object-contain" priority />
+              <Image src="/af-logo.png" alt="AF Hotel" fill className="object-contain" priority />
             </div>
           </div>
 

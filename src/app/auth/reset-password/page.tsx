@@ -95,7 +95,7 @@ function ResetPasswordForm() {
     <div className="max-w-sm w-full mx-auto space-y-7">
       <div className="flex flex-col items-center mb-8">
         <div className="w-32 h-32 relative mb-4">
-          <Image src="/loqo-af.png" alt="AF Hotel" fill className="object-contain" priority />
+          <Image src="/af-logo.png" alt="AF Hotel" fill className="object-contain" priority />
         </div>
         <h1 className="text-2xl font-bold text-[#1e325c] text-center">{t.title}</h1>
         <p className="text-sm text-stone-500 mt-2 text-center leading-relaxed">

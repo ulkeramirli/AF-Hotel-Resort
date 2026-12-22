@@ -250,7 +250,7 @@ export default function Header() {
             className="flex items-center shrink-0 select-none transition-transform duration-200 hover:scale-[1.03]"
           >
             <Image
-              src="/loqo-af.png"
+              src="/af-logo.png"
               alt="AF Hotel & Resort"
               width={210}
               height={150}

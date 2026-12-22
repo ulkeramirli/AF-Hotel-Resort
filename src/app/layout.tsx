@@ -134,7 +134,7 @@ export default function RootLayout({
     alternateName: ['AF Hotel', 'AF Park', 'AF Hotel & Aqua Park'],
     description: 'Baku və Novxanıda ən yaxşı ailəvi istirahət mərkəzi. AF Hotel, Aqua Park və attraksionlarla dolu AF Park.',
     url: 'https://afhotel.az',
-    logo: 'https://afhotel.az/loqo-af.png',
+    logo: 'https://afhotel.az/af-logo.png',
     image: ['https://afhotel.az/AF-hero.jpg', 'https://afhotel.az/AF-aqua.jpg', 'https://afhotel.az/rooms.jpg'],
     telephone: '+994502233285',
     email: 'info@afhotel.az',
