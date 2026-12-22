@@ -77,11 +77,11 @@ const sections = [
     accent: "#f59e0b",
     glow: "rgba(245,158,11,0.25)",
     labels: {
-      az: { title: "AF Park", sub: "Tezliklə açılacaq" },
-      en: { title: "AF Park", sub: "Coming soon" },
-      ru: { title: "AF Park", sub: "Скоро откроется" },
+      az: { title: "AF Park", sub: "Möhtəşəm atraksionlar" },
+      en: { title: "AF Park", sub: "Amazing attractions" },
+      ru: { title: "AF Park", sub: "Удивительные аттракционы" },
     },
-    badge: { az: "Tezliklə", en: "Coming Soon", ru: "Скоро" },
+    badge: { az: "Açıqdır", en: "Open", ru: "Открыто" },
     large: false,
   },
   {
